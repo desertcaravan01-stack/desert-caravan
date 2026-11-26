@@ -16,9 +16,10 @@ type CollectionPageProps = {
   description: string;
   heroImage: string;
   items: CollectionItem[];
+  overview?: { title: string; paragraphs: string[] };
 };
 
-export default function CollectionPage({ title, eyebrow, description, heroImage, items }: CollectionPageProps) {
+export default function CollectionPage({ title, eyebrow, description, heroImage, items, overview }: CollectionPageProps) {
   return (
     <main className="flex-1">
       <section className="relative flex min-h-[560px] items-end overflow-hidden bg-desert pt-32 sm:min-h-[660px]">
@@ -50,6 +51,18 @@ export default function CollectionPage({ title, eyebrow, description, heroImage,
           ))}
         </div>
       </section>
+
+      {overview && <section className="bg-cream py-16 sm:py-20">
+        <div className="mx-auto grid max-w-[1200px] gap-6 px-6 sm:px-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
+          <div>
+            <p className="eyebrow">Getting to know the state</p>
+            <h2 id="rajasthan-overview-title" className="section-title mt-4">{overview.title}</h2>
+          </div>
+          <div className="space-y-5">
+            {overview.paragraphs.map((paragraph) => <p key={paragraph} className="text-sm leading-7 text-desert/70">{paragraph}</p>)}
+          </div>
+        </div>
+      </section>}
 
       <section id="guide-index" className="bg-cream py-16 sm:py-24">
         <div className="mx-auto max-w-[1200px] px-6 sm:px-8">

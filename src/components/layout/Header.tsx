@@ -9,8 +9,6 @@ import { tours } from "@/lib/tours";
 const menus = [
   { label: "Rajasthan", children: [
     { label: "All Rajasthan guides", href: "/rajasthan" },
-    { label: "Desert Water Wisdom", href: "/rajasthan/desert-water-wisdom" },
-    { label: "Samwet Sansthan", href: "/rajasthan/samwet-sansthan" },
     { label: "Car On Rent In Rajasthan", href: "/rajasthan/car-rental-in-rajasthan" },
     { label: "How to Reach Rajasthan", href: "/rajasthan/how-to-reach-rajasthan" },
     { label: "Tribes of Rajasthan", href: "/rajasthan/tribes-of-rajasthan" },
@@ -51,7 +49,7 @@ export default function Header() {
           <span className="leading-none"><strong className="block font-display text-[21px] font-semibold">Royal Rajasthan</strong><small className={`mt-1.5 block text-[9px] font-semibold uppercase tracking-[.28em] ${scrolled ? "text-royal" : "text-gold"}`}>Tours & Journeys</small></span>
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-3 whitespace-nowrap lg:flex xl:gap-5" aria-label="Main navigation">
           <Link href="/#top" className={`text-[11px] font-semibold ${scrolled ? "text-desert" : "text-white"}`}>Home</Link>
           {menus.map((menu) => <div key={menu.label} className="relative" onMouseEnter={() => setActiveMenu(menu.label)} onMouseLeave={() => setActiveMenu(null)}>
             <button onFocus={() => setActiveMenu(menu.label)} onClick={() => setActiveMenu(activeMenu === menu.label ? null : menu.label)} className={`flex items-center gap-1.5 py-5 text-[11px] font-semibold ${scrolled ? "text-desert" : "text-white"}`} aria-expanded={activeMenu === menu.label}>{menu.label}<ChevronDown size={13} /></button>
@@ -59,8 +57,8 @@ export default function Header() {
               {menu.children.map((child) => <Link key={child.label} href={child.href} onClick={() => setActiveMenu(null)} className="block border-b border-desert/10 px-5 py-3 font-display text-base transition-colors last:border-b-0 hover:bg-cream hover:text-royal">{child.label}</Link>)}
             </motion.div>}</AnimatePresence>
           </div>)}
-          <Link href="/tours/jaisalmer#experiences" className={`text-[11px] font-semibold ${scrolled ? "text-desert" : "text-white"}`}>Experiences</Link>
-          <Link href="/#journal" className={`text-[11px] font-semibold ${scrolled ? "text-desert" : "text-white"}`}>Journal</Link>
+          <Link href="/rajasthan/desert-water-wisdom" className={`text-[11px] font-semibold ${scrolled ? "text-desert" : "text-white"}`}>Desert Water Wisdom</Link>
+          <Link href="/rajasthan/samwet-sansthan" className={`text-[11px] font-semibold ${scrolled ? "text-desert" : "text-white"}`}>Samwet Sansthan</Link>
           <Link href="/#contact" className={`text-[11px] font-semibold ${scrolled ? "text-desert" : "text-white"}`}>Contact</Link>
           <motion.div whileHover={{ scale: 1.04, boxShadow: "0 8px 25px rgba(212,165,74,.35)" }} className="bg-gold px-5 py-3 text-[10px] font-bold uppercase tracking-[.14em] text-desert"><Link href="/#contact">Book a journey</Link></motion.div>
         </nav>
@@ -72,8 +70,8 @@ export default function Header() {
           <div className="mb-8 flex items-center justify-between"><span className="font-display text-2xl">Explore Rajasthan</span><button onClick={() => setMobileOpen(false)} aria-label="Close menu"><X /></button></div>
           <Link href="/#top" onClick={() => setMobileOpen(false)} className="block border-b border-desert/10 py-4 font-semibold">Home</Link>
           {menus.map((menu) => <details key={menu.label} className="border-b border-desert/10"><summary className="cursor-pointer list-none py-4 font-semibold">{menu.label}<ChevronDown size={15} className="float-right mt-1" /></summary><div className="pb-3 pl-3">{menu.children.map((child) => <Link key={child.label} href={child.href} onClick={() => setMobileOpen(false)} className="block py-2 text-sm text-desert/65">{child.label}</Link>)}</div></details>)}
-          <Link href="/tours/jaisalmer#experiences" onClick={() => setMobileOpen(false)} className="block border-b border-desert/10 py-4 font-semibold">Experiences</Link>
-          <Link href="/#journal" onClick={() => setMobileOpen(false)} className="block border-b border-desert/10 py-4 font-semibold">Journal</Link>
+          <Link href="/rajasthan/desert-water-wisdom" onClick={() => setMobileOpen(false)} className="block border-b border-desert/10 py-4 font-semibold">Desert Water Wisdom</Link>
+          <Link href="/rajasthan/samwet-sansthan" onClick={() => setMobileOpen(false)} className="block border-b border-desert/10 py-4 font-semibold">Samwet Sansthan</Link>
           <Link href="/#contact" onClick={() => setMobileOpen(false)} className="block py-4 font-semibold">Contact</Link>
           <Link href="/#contact" onClick={() => setMobileOpen(false)} className="mt-5 block bg-royal py-4 text-center text-xs font-bold uppercase tracking-widest text-white">Plan your journey</Link>
         </motion.aside>

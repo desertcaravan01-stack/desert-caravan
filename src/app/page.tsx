@@ -15,8 +15,8 @@ export default function Home() {
     <>
       <Hero />
       <WelcomeSection />
-      <RajasthanSpotlight />
       <DesertWaterWisdom />
+      <RajasthanSpotlight />
       <FeaturedTours />
       <WhyChooseUs />
       <FestivalsSection />
