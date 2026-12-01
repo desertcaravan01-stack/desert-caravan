@@ -28,7 +28,7 @@ function PackageCard({ item, index }: { item: RajasthanPackage; index: number })
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
         />
         <span className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/10 opacity-70 transition-opacity duration-300 group-hover:opacity-100" />
-        <span className="absolute left-4 top-4 rounded-full border border-white/50 bg-white/95 px-3 py-2 text-[9px] font-bold uppercase tracking-[.12em] text-royal shadow-sm transition-colors duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-desert">
+        <span className={`absolute left-4 top-4 rounded-full border px-3 py-2 text-[9px] font-bold uppercase tracking-[.12em] shadow-sm transition-colors duration-300 ${item.highlighted ? "border-royal bg-royal text-white group-hover:border-gold group-hover:bg-gold group-hover:text-desert" : "border-white/50 bg-white/95 text-royal group-hover:border-gold group-hover:bg-gold group-hover:text-desert"}`}>
           {item.badge}
         </span>
         <span className="absolute bottom-4 right-4 grid h-10 w-10 translate-y-2 place-items-center rounded-full bg-white text-royal opacity-0 shadow-lg transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">

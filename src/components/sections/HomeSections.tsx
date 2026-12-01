@@ -8,7 +8,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Compass, HeartHandshake, La
 import SectionHeading from "@/components/ui/SectionHeading";
 import AnimatedButton from "@/components/ui/AnimatedButton";
 import PackageCarousel from "@/components/pages/PackageCarousel";
-import { featuredPackageSection } from "@/lib/package-sections";
+import { featuredPackageSection, jaisalmerPackageSection } from "@/lib/package-sections";
 import { localPhoto } from "@/lib/local-images";
 import type { BlogPost, Testimonial } from "@/types";
 
@@ -36,8 +36,13 @@ export function WhyChooseUs() {
 }
 
 export function FeaturedTours() {
+  const packageSection = {
+    ...featuredPackageSection,
+    packages: [...jaisalmerPackageSection.packages, ...featuredPackageSection.packages],
+  };
+
   return <>
-    <PackageCarousel sections={[featuredPackageSection]} />
+    <PackageCarousel sections={[packageSection]} />
     <div className="border-b border-desert/5 bg-paper px-6 pb-14 sm:px-8 sm:pb-20">
       <div className="mx-auto flex max-w-[1200px] justify-center">
         <Link href="/packages" className="group inline-flex min-h-12 items-center gap-3 border border-royal px-7 text-[10px] font-bold uppercase tracking-[.15em] text-royal transition-all duration-300 hover:bg-royal hover:text-white hover:shadow-[0_10px_28px_rgba(122,31,43,.18)]">

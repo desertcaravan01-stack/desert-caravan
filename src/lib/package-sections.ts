@@ -8,6 +8,7 @@ export type RajasthanPackage = {
   alt: string;
   badge: string;
   price: string;
+  highlighted?: boolean;
   href?: string;
 };
 
@@ -21,6 +22,153 @@ export type PackageSection = {
 };
 
 const photo = (id: string) => localPhoto(id);
+
+export const jaisalmerPackageSection: PackageSection = {
+  id: "jaisalmer-experiences",
+  navLabel: "Jaisalmer packages",
+  eyebrow: "Packages from the Jaisalmer brochure",
+  title: "Jaisalmer experiences for every kind of traveller",
+  description: "Choose a Jaisalmer package to suit your occasion, group and pace. Ask us for dates, availability and a personalised quote.",
+  packages: [
+    {
+      title: "Destination Wedding",
+      location: "Jaisalmer",
+      description: "Plan a celebration in Jaisalmer's golden desert setting, with venue, guest-stay and event options arranged to suit your plans.",
+      image: photo("photo-1599661046827-dacff0c0f09a"),
+      alt: "Golden sandstone heritage setting in Jaisalmer",
+      badge: "Destination wedding",
+      price: "Request a quote",
+      highlighted: true,
+      href: "/tours/jaisalmer/experiences/destination-wedding",
+    },
+    {
+      title: "Local Life Exploration",
+      location: "Jaisalmer · Thar villages",
+      description: "Discover village life, local crafts, customs and traditional food with a respectful, locally guided visit.",
+      image: photo("photo-1602643163983-ed0babc39797"),
+      alt: "Traditional village architecture in Rajasthan",
+      badge: "Local experience",
+      price: "Request a quote",
+      highlighted: true,
+      href: "/tours/jaisalmer/experiences/desert-rural-life",
+    },
+    {
+      title: "Stranger Group Trip",
+      location: "Jaisalmer · Sam Dunes",
+      description: "Share a Jaisalmer getaway with other travellers and discover the Golden City and desert together.",
+      image: photo("photo-1511632765486-a01980e01a18"),
+      alt: "A group sharing an outdoor travel experience",
+      badge: "Group journey",
+      price: "Request a quote",
+      highlighted: true,
+      href: "/packages#enquire",
+    },
+    {
+      title: "Stranger Trekking Group",
+      location: "Jaisalmer · Thar Desert",
+      description: "Join a guided group walk across desert trails, with route and arrangements planned for your visit.",
+      image: photo("photo-1509316785289-025f5b846b35"),
+      alt: "Walking trails through the Thar Desert",
+      badge: "Trekking group",
+      price: "Request a quote",
+      highlighted: true,
+      href: "/tours/jaisalmer/experiences/desert-trekking",
+    },
+    {
+      title: "Booking Group",
+      location: "Jaisalmer",
+      description: "Bring your group together for a Jaisalmer stay, with travel arrangements tailored to your dates and interests.",
+      image: photo("photo-1577083552431-6e5fd01aa342"),
+      alt: "A lively group gathering in Rajasthan",
+      badge: "Group booking",
+      price: "Request a quote",
+      highlighted: true,
+      href: "/packages#enquire",
+    },
+    {
+      title: "Film & Move's Sport Team",
+      location: "Jaisalmer",
+      description: "A flexible Jaisalmer trip for creative crews and sports teams, planned around your group's requirements.",
+      image: photo("photo-1511632765486-a01980e01a18"),
+      alt: "A team enjoying an outdoor group trip",
+      badge: "Team journey",
+      price: "Request a quote",
+      highlighted: true,
+      href: "/packages#enquire",
+    },
+    {
+      title: "Desert Caravan",
+      location: "Jaisalmer · Thar Desert",
+      description: "Travel at a slower pace through the Thar by camel caravan, with desert exploration and local experiences.",
+      image: photo("photo-1509316785289-025f5b846b35"),
+      alt: "Camel caravan crossing the Thar Desert",
+      badge: "Desert journey",
+      price: "Request a quote",
+      highlighted: true,
+      href: "/tours/jaisalmer/experiences/desert-caravan",
+    },
+    {
+      title: "Family Group",
+      location: "Jaisalmer",
+      description: "A family-friendly Jaisalmer visit with room to explore the fort, old lanes and desert at your own pace.",
+      image: photo("photo-1477587458883-47145ed94245"),
+      alt: "Golden sandstone rooftops in Jaisalmer",
+      badge: "Family escape",
+      price: "Request a quote",
+      href: "/packages#enquire",
+    },
+    {
+      title: "Solo Traveler",
+      location: "Jaisalmer",
+      description: "Shape a solo trip around Jaisalmer's historic streets, local culture and the open Thar landscape.",
+      image: photo("photo-1599661046827-dacff0c0f09a"),
+      alt: "Historic architecture in Jaisalmer",
+      badge: "Solo journey",
+      price: "Request a quote",
+      href: "/packages#enquire",
+    },
+    {
+      title: "Honeymoon",
+      location: "Jaisalmer · Thar Desert",
+      description: "Plan a private escape with heritage, desert scenery and time together under Jaisalmer's wide-open skies.",
+      image: photo("photo-1509316785289-025f5b846b35"),
+      alt: "Sunset over the Thar Desert",
+      badge: "Honeymoon",
+      price: "Request a quote",
+      href: "/packages#enquire",
+    },
+    {
+      title: "14+ Tourist Points",
+      location: "Jaisalmer",
+      description: "Explore Jaisalmer's landmarks and attractions with a route tailored to the time you have.",
+      image: photo("photo-1567157577867-05ccb1388e66"),
+      alt: "Historic water reservoir and architecture in Jaisalmer",
+      badge: "City highlights",
+      price: "Request a quote",
+      href: "/tours/jaisalmer",
+    },
+    {
+      title: "Stargazing",
+      location: "Jaisalmer · Thar Desert",
+      description: "Enjoy a quiet desert evening beneath the stars, on its own or paired with dinner or a safari.",
+      image: photo("photo-1519681393784-d120267933ba"),
+      alt: "Night sky over a desert landscape",
+      badge: "Night under the stars",
+      price: "Request a quote",
+      href: "/tours/jaisalmer/experiences/stargazing",
+    },
+    {
+      title: "Dinner on Dunes",
+      location: "Jaisalmer · Thar Desert",
+      description: "Make an evening of dinner in a desert setting; confirm the venue, menu and transport when you enquire.",
+      image: photo("photo-1509316785289-025f5b846b35"),
+      alt: "Evening light over the Thar Desert",
+      badge: "Desert dining",
+      price: "Request a quote",
+      href: "/tours/jaisalmer/experiences/stargazing",
+    },
+  ],
+};
 
 export const featuredPackageSection: PackageSection = {
   id: "tours",
@@ -73,6 +221,7 @@ export const featuredPackageSection: PackageSection = {
 };
 
 export const packageSections: PackageSection[] = [
+  jaisalmerPackageSection,
   {
     id: "exclusives",
     navLabel: "Exclusives",
