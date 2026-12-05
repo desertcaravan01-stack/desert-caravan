@@ -14,10 +14,11 @@ export default function Home() {
   return (
     <>
       <Hero />
+      
       <WelcomeSection />
       <DesertWaterWisdom />
-      <RajasthanSpotlight />
       <FeaturedTours />
+      <RajasthanSpotlight />
       <WhyChooseUs />
       <FestivalsSection />
       <StatsSection />

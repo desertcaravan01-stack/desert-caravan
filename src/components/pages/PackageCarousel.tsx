@@ -17,7 +17,7 @@ function PackageCard({ item, index }: { item: RajasthanPackage; index: number })
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.45, delay: index * 0.08 }}
       whileHover={{ y: -8, transition: { duration: 0.25 } }}
-      className="group flex h-full w-[86%] shrink-0 snap-start flex-col overflow-hidden rounded-xl border border-desert/[.04] bg-white shadow-[0_8px_30px_rgba(62,42,30,.08)] transition-[box-shadow,border-color] duration-300 hover:border-gold/40 hover:shadow-[0_22px_50px_rgba(62,42,30,.16)] sm:w-[47%] lg:w-[calc((100%-2rem)/3)]"
+      className={`group flex h-full w-[86%] shrink-0 snap-start flex-col overflow-hidden rounded-xl bg-white shadow-[0_8px_30px_rgba(62,42,30,.08)] transition-[box-shadow,border-color] duration-300 sm:w-[47%] lg:w-[calc((100%-2rem)/3)] ${item.highlighted ? "border-2 border-red-700 shadow-[0_14px_36px_rgba(185,28,28,.14)]" : "border border-desert/[.04] hover:border-gold/40"}`}
     >
       <Link href={href} aria-label={`Explore ${item.title}`} className="relative block aspect-[1.58] overflow-hidden bg-cream">
         <Image
@@ -28,7 +28,7 @@ function PackageCard({ item, index }: { item: RajasthanPackage; index: number })
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
         />
         <span className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/10 opacity-70 transition-opacity duration-300 group-hover:opacity-100" />
-        <span className={`absolute left-4 top-4 rounded-full border px-3 py-2 text-[9px] font-bold uppercase tracking-[.12em] shadow-sm transition-colors duration-300 ${item.highlighted ? "border-royal bg-royal text-white group-hover:border-gold group-hover:bg-gold group-hover:text-desert" : "border-white/50 bg-white/95 text-royal group-hover:border-gold group-hover:bg-gold group-hover:text-desert"}`}>
+        <span className={`absolute left-4 top-4 rounded-full border px-3 py-2 text-[9px] font-bold uppercase tracking-[.12em] shadow-sm transition-colors duration-300 ${item.highlighted ? "border-red-700 bg-red-700 text-white group-hover:border-gold group-hover:bg-gold group-hover:text-desert" : "border-white/50 bg-white/95 text-royal group-hover:border-gold group-hover:bg-gold group-hover:text-desert"}`}>
           {item.badge}
         </span>
         <span className="absolute bottom-4 right-4 grid h-10 w-10 translate-y-2 place-items-center rounded-full bg-white text-royal opacity-0 shadow-lg transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
@@ -85,41 +85,41 @@ function PackageSectionCarousel({ section, index, total }: { section: PackageSec
             <p className="mt-3 max-w-2xl text-xs leading-6 text-desert/60 sm:text-sm">{section.description}</p>
             </div>
           </div>
-          <div className="mb-1 hidden shrink-0 items-center gap-2 sm:flex">
-            <span className="mr-2 text-[9px] font-bold uppercase tracking-[.14em] text-desert/40">{section.packages.length} journeys</span>
-            <motion.button
-              type="button"
-              onClick={() => move(-1)}
-              aria-label={`Previous ${section.navLabel} packages`}
-              whileHover={{ scale: 1.08, x: -2 }}
-              whileTap={{ scale: 0.94 }}
-              className="grid h-11 w-11 place-items-center rounded-full border border-desert/15 bg-white/70 text-desert transition-colors hover:border-royal hover:bg-royal hover:text-white"
-            >
-              <ArrowLeft size={17} />
-            </motion.button>
-            <motion.button
-              type="button"
-              onClick={() => move(1)}
-              aria-label={`Next ${section.navLabel} packages`}
-              whileHover={{ scale: 1.08, x: 2 }}
-              whileTap={{ scale: 0.94 }}
-              className="grid h-11 w-11 place-items-center rounded-full border border-desert/15 bg-white/70 text-desert transition-colors hover:border-royal hover:bg-royal hover:text-white"
-            >
-              <ArrowRight size={17} />
-            </motion.button>
-          </div>
+          <span className="mb-1 hidden shrink-0 text-[9px] font-bold uppercase tracking-[.14em] text-desert/40 sm:block">{section.packages.length} journeys</span>
         </div>
 
-        <div
-          ref={trackRef}
-          role="region"
-          aria-label={`${section.title} carousel`}
-          tabIndex={0}
-          className="hide-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-smooth pb-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-royal"
-        >
-          {section.packages.map((item, index) => (
-            <PackageCard key={item.title} item={item} index={index} />
-          ))}
+        <div className="relative">
+          <div
+            ref={trackRef}
+            role="region"
+            aria-label={`${section.title} carousel`}
+            tabIndex={0}
+            className="hide-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-smooth pb-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-royal"
+          >
+            {section.packages.map((item, index) => (
+              <PackageCard key={item.title} item={item} index={index} />
+            ))}
+          </div>
+          <motion.button
+            type="button"
+            onClick={() => move(-1)}
+            aria-label={`Previous ${section.navLabel} packages`}
+            whileHover={{ scale: 1.08, x: -2 }}
+            whileTap={{ scale: 0.94 }}
+            className="absolute left-0 top-1/2 z-20 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-desert/15 bg-white text-desert shadow-[0_8px_24px_rgba(62,42,30,.16)] transition-colors hover:border-royal hover:bg-royal hover:text-white sm:h-12 sm:w-12"
+          >
+            <ArrowLeft size={17} />
+          </motion.button>
+          <motion.button
+            type="button"
+            onClick={() => move(1)}
+            aria-label={`Next ${section.navLabel} packages`}
+            whileHover={{ scale: 1.08, x: 2 }}
+            whileTap={{ scale: 0.94 }}
+            className="absolute right-0 top-1/2 z-20 grid h-11 w-11 translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-desert/15 bg-white text-desert shadow-[0_8px_24px_rgba(62,42,30,.16)] transition-colors hover:border-royal hover:bg-royal hover:text-white sm:h-12 sm:w-12"
+          >
+            <ArrowRight size={17} />
+          </motion.button>
         </div>
         <div className="mt-1 flex items-center justify-between text-[9px] font-semibold uppercase tracking-[.14em] text-desert/40">
           <p className="sm:hidden">Swipe to explore</p>

@@ -1,7 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CarFront, Plane, TrainFront } from "lucide-react";
-import { guidePages } from "@/lib/guide-pages";
 
 const waysToArrive = [
   { Icon: Plane, title: "By air", detail: "Compare Jaipur, Jodhpur and Udaipur with your route." },
@@ -36,20 +34,6 @@ export default function RajasthanSpotlight() {
           ))}
         </div>
 
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {guidePages.map((guide) => (
-            <Link key={guide.slug} href={`/rajasthan/${guide.slug}`} className="group grid grid-cols-[112px_1fr] gap-4 border-b border-desert/15 pb-5 sm:grid-cols-[132px_1fr]">
-              <span className="relative aspect-[4/3] overflow-hidden bg-desert/10">
-                <Image src={guide.image} alt="" fill sizes="(max-width: 640px) 112px, 132px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
-              </span>
-              <span className="self-center">
-                <span className="block text-[9px] font-bold uppercase tracking-[.16em] text-royal">{guide.eyebrow}</span>
-                <span className="mt-2 block font-display text-xl leading-tight text-desert">{guide.title}</span>
-                <span className="mt-2 line-clamp-2 block text-xs leading-5 text-desert/60">{guide.description}</span>
-              </span>
-            </Link>
-          ))}
-        </div>
       </div>
     </section>
   );

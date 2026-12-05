@@ -8,7 +8,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Compass, HeartHandshake, La
 import SectionHeading from "@/components/ui/SectionHeading";
 import AnimatedButton from "@/components/ui/AnimatedButton";
 import PackageCarousel from "@/components/pages/PackageCarousel";
-import { featuredPackageSection, jaisalmerPackageSection } from "@/lib/package-sections";
+import { jaisalmerPackageSection } from "@/lib/package-sections";
 import { localPhoto } from "@/lib/local-images";
 import type { BlogPost, Testimonial } from "@/types";
 
@@ -37,20 +37,45 @@ export function WhyChooseUs() {
 
 export function FeaturedTours() {
   const packageSection = {
-    ...featuredPackageSection,
-    packages: [...jaisalmerPackageSection.packages, ...featuredPackageSection.packages],
+    ...jaisalmerPackageSection,
+    id: "jaisalmer-package-cards",
+    eyebrow: "Jaisalmer package highlights",
+    title: "Explore Jaisalmer your way",
+    description: "Choose a celebration, group journey or desert experience, and let us shape the details around you.",
   };
 
-  return <>
-    <PackageCarousel sections={[packageSection]} />
-    <div className="border-b border-desert/5 bg-paper px-6 pb-14 sm:px-8 sm:pb-20">
-      <div className="mx-auto flex max-w-[1200px] justify-center">
-        <Link href="/packages" className="group inline-flex min-h-12 items-center gap-3 border border-royal px-7 text-[10px] font-bold uppercase tracking-[.15em] text-royal transition-all duration-300 hover:bg-royal hover:text-white hover:shadow-[0_10px_28px_rgba(122,31,43,.18)]">
-          Explore all packages <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
-        </Link>
-      </div>
-    </div>
-  </>;
+  return (
+    <>
+      <section id="jaisalmer-packages" className="bg-paper py-10 sm:py-12">
+        <div className="mx-auto max-w-[1200px] px-6 sm:px-8">
+          <p className="eyebrow">Jaisalmer package collection</p>
+          <h2 className="section-title mt-3">Explore our packages</h2>
+          <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {jaisalmerPackageSection.packages.map((item, index) => (
+              <motion.article
+                key={item.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.35, delay: (index % 4) * 0.05 }}
+                whileHover={{ y: -3 }}
+              >
+                <Link
+                  href={item.href ?? "/packages#enquire"}
+                  aria-label={`Explore ${item.title}`}
+                  className={`flex min-h-[82px] items-center justify-between gap-3 border px-4 py-4 font-display text-lg leading-tight transition ${item.highlighted ? "border-red-700 bg-red-700 text-white shadow-[0_10px_24px_rgba(185,28,28,.16)] hover:bg-red-800" : "border-desert/10 bg-white text-desert hover:border-gold hover:text-royal"}`}
+                >
+                  <span>{item.title}</span>
+                  <ArrowRight size={16} className="shrink-0" />
+                </Link>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <PackageCarousel sections={[packageSection]} />
+    </>
+  );
 }
 
 function FestivalDate({ date }: { date: string }) {
