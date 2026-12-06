@@ -11,7 +11,6 @@ export type RajasthanPackage = {
   highlighted?: boolean;
   href?: string;
   budgetNote?: string;
-  keyPoints?: string[];
   tiers?: PackageTier[];
 };
 
@@ -19,6 +18,7 @@ export type PackageTier = {
   name: "Premium" | "Economy" | "Standard";
   price: string;
   details: string;
+  keyPoints: string[];
 };
 
 export type PackageSection = {
@@ -50,16 +50,40 @@ export const jaisalmerPackageSection: PackageSection = {
       highlighted: true,
       href: "/tours/jaisalmer/experiences/destination-wedding",
       budgetNote: "Estimated event budget: ₹50–60 lakh",
-      keyPoints: [
-        "Pre-wedding and wedding photography",
-        "20+ catering options",
-        "City transport coordination",
-        "Venue support for your celebration",
-      ],
       tiers: [
-        { name: "Premium", price: "Custom quote", details: "Discuss a bespoke celebration plan shaped around your event and preferred services." },
-        { name: "Economy", price: "Custom quote", details: "Prioritise the essentials with a celebration plan shaped around your budget." },
-        { name: "Standard", price: "Custom quote", details: "Balance your venue and service choices around your guest list and event." },
+        {
+          name: "Premium",
+          price: "Custom quote",
+          details: "Discuss a bespoke celebration plan shaped around your event and preferred services.",
+          keyPoints: [
+            "Pre-wedding and wedding photography",
+            "Choose from 20+ catering options",
+            "Venue and city transport coordination",
+            "Tailor event services to your celebration",
+          ],
+        },
+        {
+          name: "Economy",
+          price: "Custom quote",
+          details: "Prioritise the essentials with a celebration plan shaped around your budget.",
+          keyPoints: [
+            "Set a budget and prioritise event essentials",
+            "Choose catering from 20+ options",
+            "Discuss photography coverage",
+            "Plan venue support and city transport",
+          ],
+        },
+        {
+          name: "Standard",
+          price: "Custom quote",
+          details: "Balance your venue and service choices around your guest list and event.",
+          keyPoints: [
+            "Balance venue and service choices",
+            "Pre-wedding and wedding photography",
+            "Choose from 20+ catering options",
+            "Coordinate city transport around your event",
+          ],
+        },
       ],
     },
     {
@@ -82,16 +106,40 @@ export const jaisalmerPackageSection: PackageSection = {
       price: "Request a quote",
       highlighted: true,
       href: "/packages#enquire",
-      keyPoints: [
-        "Two-day, one-night shared Jaisalmer trip",
-        "Explore the Golden City and Sam Dunes",
-        "Camel and jeep safari options",
-        "Stay, meals and transfers vary by tier",
-      ],
       tiers: [
-        { name: "Premium", price: "₹12,999", details: "4–5 star stay, meals, camel and jeep safari, pickup and drop." },
-        { name: "Economy", price: "₹6,499", details: "Stay, dinner and four meals, camel and jeep safari." },
-        { name: "Standard", price: "₹8,999", details: "2–3 star stay, meals, camel and jeep safari, pickup and drop." },
+        {
+          name: "Premium",
+          price: "₹12,999",
+          details: "4–5 star stay, meals, camel and jeep safari, pickup and drop.",
+          keyPoints: [
+            "4–5 star accommodation",
+            "Meals included",
+            "Camel and jeep safari",
+            "Pickup and drop",
+          ],
+        },
+        {
+          name: "Economy",
+          price: "₹6,499",
+          details: "Stay, dinner and four meals, camel and jeep safari.",
+          keyPoints: [
+            "Stay with dinner and four meals",
+            "Camel safari",
+            "Jeep safari",
+            "A shared two-day, one-night trip",
+          ],
+        },
+        {
+          name: "Standard",
+          price: "₹8,999",
+          details: "2–3 star stay, meals, camel and jeep safari, pickup and drop.",
+          keyPoints: [
+            "2–3 star accommodation",
+            "Meals included",
+            "Camel and jeep safari",
+            "Pickup and drop",
+          ],
+        },
       ],
     },
     {
@@ -104,16 +152,40 @@ export const jaisalmerPackageSection: PackageSection = {
       price: "Request a quote",
       highlighted: true,
       href: "/tours/jaisalmer/experiences/desert-trekking",
-      keyPoints: [
-        "Guided trek through the Thar Desert",
-        "Four meals, camp and equipment",
-        "Hydration, snacks and energy support depend on the selected tier",
-        "Confirm route and arrangements when enquiring",
-      ],
       tiers: [
-        { name: "Premium", price: "₹14,999", details: "Complete energy support, hydration and premium snacks." },
-        { name: "Economy", price: "₹7,999", details: "Hydration and basic snacks." },
-        { name: "Standard", price: "₹12,999", details: "Hydration, snacks and energy support." },
+        {
+          name: "Premium",
+          price: "₹14,999",
+          details: "Complete energy support, hydration and premium snacks.",
+          keyPoints: [
+            "Guided Thar Desert trek",
+            "Four meals, camp and equipment",
+            "Complete energy support",
+            "Hydration and premium snacks",
+          ],
+        },
+        {
+          name: "Economy",
+          price: "₹7,999",
+          details: "Hydration and basic snacks.",
+          keyPoints: [
+            "Guided Thar Desert trek",
+            "Four meals, camp and equipment",
+            "Hydration support",
+            "Basic snacks",
+          ],
+        },
+        {
+          name: "Standard",
+          price: "₹12,999",
+          details: "Hydration, snacks and energy support.",
+          keyPoints: [
+            "Guided Thar Desert trek",
+            "Four meals, camp and equipment",
+            "Hydration and snacks",
+            "Energy support",
+          ],
+        },
       ],
     },
     {
@@ -136,16 +208,40 @@ export const jaisalmerPackageSection: PackageSection = {
       price: "Request a quote",
       highlighted: true,
       href: "/packages#enquire",
-      keyPoints: [
-        "Accommodation and desert camp arrangements",
-        "Camel and vehicle coordination",
-        "Transport support",
-        "Local artist arrangements for your production or team",
-      ],
       tiers: [
-        { name: "Premium", price: "Custom quote", details: "Plan expanded crew or team requirements with services tailored to your schedule." },
-        { name: "Economy", price: "Custom quote", details: "Focus on essential crew or team arrangements to suit your production budget." },
-        { name: "Standard", price: "Custom quote", details: "Arrange a balanced set of crew or team services around your itinerary." },
+        {
+          name: "Premium",
+          price: "Custom quote",
+          details: "Plan expanded crew or team requirements with services tailored to your schedule.",
+          keyPoints: [
+            "Discuss accommodation and desert camp needs",
+            "Coordinate vehicles, camel arrangements and transport",
+            "Plan local artist arrangements",
+            "Shape services around your crew schedule",
+          ],
+        },
+        {
+          name: "Economy",
+          price: "Custom quote",
+          details: "Focus on essential crew or team arrangements to suit your production budget.",
+          keyPoints: [
+            "Prioritise essential accommodation needs",
+            "Discuss camp and transport requirements",
+            "Plan vehicle or camel arrangements if needed",
+            "Set services around your production budget",
+          ],
+        },
+        {
+          name: "Standard",
+          price: "Custom quote",
+          details: "Arrange a balanced set of crew or team services around your itinerary.",
+          keyPoints: [
+            "Plan accommodation and camp arrangements",
+            "Coordinate vehicles and local transport",
+            "Discuss camel and local artist arrangements",
+            "Balance services with your itinerary",
+          ],
+        },
       ],
     },
     {
