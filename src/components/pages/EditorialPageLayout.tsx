@@ -2,19 +2,17 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import EnquiryPanel from "@/components/pages/EnquiryPanel";
 
 type EditorialPageLayoutProps = {
   title: string;
   eyebrow: string;
   description: string;
   heroImage: string;
-  sidebarTitle?: string;
   quickFacts?: string[];
   children: ReactNode;
 };
 
-export default function EditorialPageLayout({ title, eyebrow, description, heroImage, sidebarTitle = title, quickFacts, children }: EditorialPageLayoutProps) {
+export default function EditorialPageLayout({ title, eyebrow, description, heroImage, quickFacts, children }: EditorialPageLayoutProps) {
   return (
     <main className="flex-1">
       <section className="relative flex min-h-[420px] items-end overflow-hidden bg-desert pt-32 sm:min-h-[500px]">
@@ -31,7 +29,6 @@ export default function EditorialPageLayout({ title, eyebrow, description, heroI
       <div className="mx-auto grid w-full max-w-6xl gap-12 px-6 py-12 sm:px-10 sm:py-16 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16">
         <article className="min-w-0">{children}</article>
         <aside className="space-y-7 lg:sticky lg:top-28 lg:self-start">
-          <EnquiryPanel subject={sidebarTitle} />
           {quickFacts && <section className="border-t border-desert/15 pt-5">
             <h2 className="font-display text-2xl text-desert">At a glance</h2>
             <ul className="mt-4 divide-y divide-desert/10">

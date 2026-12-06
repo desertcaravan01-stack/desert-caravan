@@ -16,6 +16,6 @@ export default function EditorialArticle({ intro, sections, note }: { intro: str
         </figure>}
       </section>)}
     </div>
-    <p className="mt-5 border-t border-desert/10 pt-6 text-xs leading-6 text-desert/60"><strong className="text-desert">Before you go:</strong> {note}</p>
+    {note && <p className="mt-5 border-t border-desert/10 pt-6 text-xs leading-6 text-desert/60"><strong className="text-desert">Before you go:</strong> {note}</p>}
   </>;
 }

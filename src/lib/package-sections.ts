@@ -1,4 +1,5 @@
 import { localPhoto } from "@/lib/local-images";
+import { packageImageGalleries, type PackagePhoto } from "@/lib/package-image-galleries";
 
 export type RajasthanPackage = {
   title: string;
@@ -12,6 +13,7 @@ export type RajasthanPackage = {
   href?: string;
   budgetNote?: string;
   keyPoints?: string[];
+  gallery?: PackagePhoto[];
   tiers?: PackageTier[];
 };
 
@@ -28,6 +30,7 @@ export type PackageSection = {
   eyebrow: string;
   title: string;
   description: string;
+  gallery?: PackagePhoto[];
   packages: RajasthanPackage[];
 };
 
@@ -50,6 +53,7 @@ export const jaisalmerPackageSection: PackageSection = {
         "City transport coordination",
         "Venue support for your celebration",
       ],
+      gallery: packageImageGalleries.destinationWedding,
       image: photo("photo-1599661046827-dacff0c0f09a"),
       alt: "Golden sandstone heritage setting in Jaisalmer",
       badge: "Destination wedding",
@@ -103,6 +107,7 @@ export const jaisalmerPackageSection: PackageSection = {
         "Learn about village life",
         "Ask about traditional food options",
       ],
+      gallery: packageImageGalleries.localLife,
       image: photo("photo-1602643163983-ed0babc39797"),
       alt: "Traditional village architecture in Rajasthan",
       badge: "Local experience",
@@ -151,6 +156,7 @@ export const jaisalmerPackageSection: PackageSection = {
         "Experience the Sam Dunes",
         "Stay and activities depend on selected tier",
       ],
+      gallery: packageImageGalleries.bookingGroup,
       image: photo("photo-1511632765486-a01980e01a18"),
       alt: "A group sharing an outdoor travel experience",
       badge: "Group journey",
@@ -203,6 +209,7 @@ export const jaisalmerPackageSection: PackageSection = {
         "Camp and trekking equipment",
         "Energy support varies by selected tier",
       ],
+      gallery: packageImageGalleries.strangerTrekking,
       image: photo("photo-1509316785289-025f5b846b35"),
       alt: "Walking trails through the Thar Desert",
       badge: "Trekking group",
@@ -255,6 +262,7 @@ export const jaisalmerPackageSection: PackageSection = {
         "Shape travel around group interests",
         "Confirm available services when enquiring",
       ],
+      gallery: packageImageGalleries.bookingGroup,
       image: photo("photo-1577083552431-6e5fd01aa342"),
       alt: "A lively group gathering in Rajasthan",
       badge: "Group booking",
@@ -303,6 +311,7 @@ export const jaisalmerPackageSection: PackageSection = {
         "Transport support",
         "Local artist arrangements for your crew or team",
       ],
+      gallery: packageImageGalleries.filmCrew,
       image: photo("photo-1511632765486-a01980e01a18"),
       alt: "A team enjoying an outdoor group trip",
       badge: "Team journey",
@@ -355,6 +364,7 @@ export const jaisalmerPackageSection: PackageSection = {
         "Discover local experiences",
         "Confirm route and arrangements before booking",
       ],
+      gallery: packageImageGalleries.camelCaravan,
       image: photo("photo-1509316785289-025f5b846b35"),
       alt: "Camel caravan crossing the Thar Desert",
       badge: "Desert journey",
@@ -403,6 +413,7 @@ export const jaisalmerPackageSection: PackageSection = {
         "Make time for the desert",
         "Set a comfortable pace for your family",
       ],
+      gallery: packageImageGalleries.family,
       image: photo("photo-1477587458883-47145ed94245"),
       alt: "Golden sandstone rooftops in Jaisalmer",
       badge: "Family escape",
@@ -451,6 +462,7 @@ export const jaisalmerPackageSection: PackageSection = {
         "Discover local culture",
         "Spend time in the Thar landscape",
       ],
+      gallery: packageImageGalleries.solo,
       image: photo("photo-1599661046827-dacff0c0f09a"),
       alt: "Historic architecture in Jaisalmer",
       badge: "Solo journey",
@@ -499,6 +511,7 @@ export const jaisalmerPackageSection: PackageSection = {
         "Enjoy the desert scenery",
         "Plan unhurried time together",
       ],
+      gallery: packageImageGalleries.honeymoon,
       image: photo("photo-1509316785289-025f5b846b35"),
       alt: "Sunset over the Thar Desert",
       badge: "Honeymoon",
@@ -595,6 +608,7 @@ export const jaisalmerPackageSection: PackageSection = {
         "Ask about pairing with dinner or a safari",
         "Confirm conditions and availability",
       ],
+      gallery: packageImageGalleries.dinnerOnDunes,
       image: photo("photo-1519681393784-d120267933ba"),
       alt: "Night sky over a desert landscape",
       badge: "Night under the stars",
@@ -643,6 +657,7 @@ export const jaisalmerPackageSection: PackageSection = {
         "Ask about transport arrangements",
         "Availability depends on your dates",
       ],
+      gallery: packageImageGalleries.dinnerOnDunes,
       image: photo("photo-1509316785289-025f5b846b35"),
       alt: "Evening light over the Thar Desert",
       badge: "Desert dining",
@@ -691,6 +706,7 @@ export const jaisalmerPackageSection: PackageSection = {
         "Confirm safari duration",
         "Check arrangements and availability",
       ],
+      gallery: packageImageGalleries.camelCaravan,
       image: photo("photo-1509316785289-025f5b846b35"),
       alt: "Jeep and camel safari across the Thar Desert",
       badge: "Safari",
@@ -739,6 +755,7 @@ export const jaisalmerPackageSection: PackageSection = {
         "Spend an evening under the desert sky",
         "Confirm facilities and inclusions",
       ],
+      gallery: packageImageGalleries.camelCaravan,
       image: photo("photo-1519681393784-d120267933ba"),
       alt: "A desert camp beneath the night sky",
       badge: "Overnight camp",
@@ -795,6 +812,7 @@ export const featuredPackageSection: PackageSection = {
       alt: "A golden sandstone fort in Rajasthan",
       badge: "Family escape",
       price: "Request a quote",
+      gallery: packageImageGalleries.family,
       href: "/packages#family-tours",
     },
     {
@@ -805,6 +823,7 @@ export const featuredPackageSection: PackageSection = {
       alt: "Palaces reflected in Lake Pichola, Udaipur",
       badge: "Honeymoon",
       price: "Request a quote",
+      gallery: packageImageGalleries.honeymoon,
       href: "/packages#honeymoon",
     },
     {
@@ -815,6 +834,7 @@ export const featuredPackageSection: PackageSection = {
       alt: "Golden sand dunes in the Thar Desert",
       badge: "Desert journey",
       price: "From ₹26,400",
+      gallery: packageImageGalleries.camelCaravan,
       href: "/tours/jaisalmer",
     },
     {
@@ -866,6 +886,7 @@ export const packageSections: PackageSection[] = [
     eyebrow: "Made for every generation",
     title: "Rajasthan Family Tours",
     description: "Flexible journeys with space for shared discoveries, relaxed stops and everyone's interests.",
+    gallery: packageImageGalleries.family,
     packages: [
       { title: "A Family Forts & Palaces Trail", location: "Jaipur · Jodhpur", description: "Mix grand architecture and lively old-town walks, with a comfortable pace for the whole family.", image: photo("photo-1477587458883-47145ed94245"), alt: "Jaisalmer's golden sandstone fort", badge: "Family time", price: "Request a quote" },
       { title: "Udaipur Family Getaway", location: "Udaipur", description: "Enjoy a gentle city break with time by the water, palace visits and plenty of room to pause.", image: photo("photo-1567157577867-05ccb1388e66"), alt: "Udaipur palaces beside Lake Pichola", badge: "Easy pace", price: "Request a quote" },
@@ -880,6 +901,7 @@ export const packageSections: PackageSection[] = [
     eyebrow: "A little more romance",
     title: "Rajasthan Honeymoon",
     description: "Palace-city evenings, lakeside mornings and private moments along the way.",
+    gallery: packageImageGalleries.honeymoon,
     packages: [
       { title: "Udaipur Lakeside Escape", location: "Udaipur", description: "Spend unhurried days around the lake, with historic palaces and atmospheric evenings.", image: photo("photo-1567157577867-05ccb1388e66"), alt: "Romantic lakeside view in Udaipur", badge: "Lakeside", price: "Request a quote" },
       { title: "A Royal Stay in Jaipur", location: "Jaipur · Amber", description: "Celebrate together among Jaipur's grand architecture, intimate courtyards and storied streets.", image: photo("photo-1599661046827-dacff0c0f09a"), alt: "Ornate sandstone details at Amber Fort", badge: "Heritage stay", price: "Request a quote" },
@@ -908,6 +930,7 @@ export const packageSections: PackageSection[] = [
     eyebrow: "Good company, great journeys",
     title: "Rajasthan Group Tours",
     description: "Share the road through royal cities, lively markets and the landscapes in between.",
+    gallery: packageImageGalleries.bookingGroup,
     packages: [
       { title: "The Rajasthan Grand Route", location: "Jaipur · Jodhpur · Udaipur", description: "A city-to-city route for groups who want to see Rajasthan's celebrated heritage together.", image: photo("photo-1599661046827-dacff0c0f09a"), alt: "Rajasthan fort framed by arched stonework", badge: "City circuit", price: "Request a quote" },
       { title: "Jaisalmer Desert Gathering", location: "Jaisalmer · Thar Desert", description: "Bring your group together for fort lanes, desert scenery and a memorable change of pace.", image: photo("photo-1509316785289-025f5b846b35"), alt: "Wide-open Thar Desert landscape", badge: "Desert group", price: "Request a quote" },

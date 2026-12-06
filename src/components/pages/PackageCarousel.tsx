@@ -6,9 +6,20 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
 import type { PackageSection, RajasthanPackage } from "@/lib/package-sections";
+import type { PackagePhoto } from "@/lib/package-image-galleries";
 
-function PackageCard({ item, index }: { item: RajasthanPackage; index: number }) {
+function PackageCard({
+  item,
+  index,
+  sectionGallery,
+}: {
+  item: RajasthanPackage;
+  index: number;
+  sectionGallery?: PackagePhoto[];
+}) {
   const href = item.href ?? "#enquire";
+  const gallery = item.gallery ?? sectionGallery;
+  const cover = gallery?.[0] ?? { src: item.image, alt: item.alt };
 
   return (
     <motion.article
@@ -21,8 +32,8 @@ function PackageCard({ item, index }: { item: RajasthanPackage; index: number })
     >
       <Link href={href} aria-label={`Explore ${item.title}`} className="relative block aspect-[1.58] overflow-hidden bg-cream">
         <Image
-          src={item.image}
-          alt={item.alt}
+          src={cover.src}
+          alt={cover.alt}
           fill
           sizes="(max-width: 640px) 86vw, (max-width: 1024px) 47vw, 33vw"
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
@@ -35,6 +46,25 @@ function PackageCard({ item, index }: { item: RajasthanPackage; index: number })
           <ArrowUpRight size={18} />
         </span>
       </Link>
+      {gallery && gallery.length > 1 && (
+        <div
+          role="group"
+          aria-label={`${item.title} additional photos`}
+          className="grid grid-cols-4 gap-1 px-2 pt-2"
+        >
+          {gallery.slice(1).map((photo) => (
+            <div key={photo.src} className="relative h-14 overflow-hidden bg-cream">
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                sizes="(max-width: 640px) 20vw, 10vw"
+                className="object-cover"
+              />
+            </div>
+          ))}
+        </div>
+      )}
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <p className="flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[.14em] text-royal">
           <MapPin size={13} /> {item.location}
@@ -97,7 +127,12 @@ function PackageSectionCarousel({ section, index, total }: { section: PackageSec
             className="hide-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-smooth pb-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-royal"
           >
             {section.packages.map((item, index) => (
-              <PackageCard key={item.title} item={item} index={index} />
+              <PackageCard
+                key={item.title}
+                item={item}
+                index={index}
+                sectionGallery={section.gallery}
+              />
             ))}
           </div>
           <motion.button

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { localPhoto } from "@/lib/local-images";
+import { packageImageGalleries, type PackagePhoto } from "@/lib/package-image-galleries";
 
 type JaisalmerArticleSection = {
   heading: string;
@@ -19,6 +20,7 @@ type JaisalmerExperience = {
   summary: string;
   image: string;
   alt: string;
+  gallery?: PackagePhoto[];
   sections: JaisalmerArticleSection[];
   sources?: { title: string; url: string }[];
 };
@@ -31,6 +33,7 @@ const jaisalmerExperiences: JaisalmerExperience[] = [
       "Discover jeep safaris, camel rides, quad biking and off-road desert exploration in the Thar.",
     image: "photo-1509316785289-025f5b846b35",
     alt: "Golden Thar Desert dunes at sunset",
+    gallery: packageImageGalleries.camelCaravan,
     sections: [
       {
         heading: "Discover the thrill of the Golden Desert",
@@ -99,6 +102,7 @@ const jaisalmerExperiences: JaisalmerExperience[] = [
       "A day-long camel journey with desert exploration, local meals, sunset refreshments and optional cultural experiences.",
     image: "photo-1509316785289-025f5b846b35",
     alt: "Camel caravan crossing the desert at sunset",
+    gallery: packageImageGalleries.camelCaravan,
     sections: [
       {
         heading: "A slower journey through the Thar",
@@ -175,6 +179,7 @@ const jaisalmerExperiences: JaisalmerExperience[] = [
       "Choose a guided walk, extended sunset trek or overnight camping journey through the Thar.",
     image: "photo-1509316785289-025f5b846b35",
     alt: "Walking trails through the Thar Desert",
+    gallery: packageImageGalleries.strangerTrekking,
     sections: [
       {
         heading: "Walk the landscapes of the Thar",
@@ -243,6 +248,7 @@ const jaisalmerExperiences: JaisalmerExperience[] = [
       "Meet the crafts, homes, customs and everyday traditions of rural communities in the Thar.",
     image: "photo-1602643163983-ed0babc39797",
     alt: "Traditional village architecture in Rajasthan",
+    gallery: packageImageGalleries.localLife,
     sections: [
       {
         heading: "Discover everyday life in the desert",
@@ -361,6 +367,7 @@ const jaisalmerExperiences: JaisalmerExperience[] = [
       "Choose a quiet stargazing evening on its own or combine it with a safari, caravan or dinner.",
     image: "photo-1519681393784-d120267933ba",
     alt: "Night sky over a desert landscape",
+    gallery: packageImageGalleries.dinnerOnDunes,
     sections: [
       {
         heading: "A different side of Jaisalmer after dark",
@@ -402,6 +409,7 @@ const jaisalmerExperiences: JaisalmerExperience[] = [
       "Explore wedding venues, guest stays, Rajasthani décor, catering and desert experiences through available partners.",
     image: "photo-1599661046827-dacff0c0f09a",
     alt: "Golden sandstone heritage setting in Jaisalmer",
+    gallery: packageImageGalleries.destinationWedding,
     sections: [
       {
         heading: "A royal wedding experience in Rajasthan",
@@ -767,6 +775,30 @@ export default async function JaisalmerExperiencePage({
           </p>
         </div>
       </section>
+
+      {experience.gallery && (
+        <section className="bg-cream py-12 sm:py-16">
+          <div className="mx-auto max-w-[1200px] px-6 sm:px-8">
+            <p className="eyebrow">Package photos</p>
+            <h2 className="mt-3 font-display text-3xl text-desert sm:text-4xl">
+              A closer look at {experience.title}.
+            </h2>
+            <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+              {experience.gallery.map((photo) => (
+                <div key={photo.src} className="relative aspect-[4/3] overflow-hidden bg-desert/10">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 20vw"
+                    className="object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <div className="mx-auto grid w-full max-w-[1200px] gap-12 px-6 py-12 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16">
         <ExperienceArticle experience={experience} />

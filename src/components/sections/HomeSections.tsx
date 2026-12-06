@@ -43,8 +43,8 @@ export function FeaturedTours() {
     <>
       <section id="jaisalmer-package-collection" className="bg-paper py-20 sm:py-24">
         <div className="mx-auto max-w-[1800px] px-6 sm:px-8 lg:px-10">
-          <p className="eyebrow">Jaisalmer package collection</p>
-          <h2 className="section-title mt-3 !text-[clamp(2rem,4vw,4.5rem)]">Explore our packages</h2>
+          <p className="eyebrow">Explore our packages</p>
+          <h2 className="section-title mt-3 !text-[clamp(2rem,4vw,4.5rem)]"> Jaisalmer package collection</h2>
           <div className="mt-7 grid gap-[18px] sm:grid-cols-2 lg:grid-cols-4">
             {packages.map((item, index) => (
               <motion.article
@@ -95,13 +95,32 @@ export function FeaturedTours() {
               <div className="flex flex-col items-start justify-center md:p-6">
                 <div className="relative mb-4 aspect-[16/8] w-full overflow-hidden bg-cream">
                   <Image
-                    src={item.image}
-                    alt={item.alt}
+                    src={item.gallery?.[0]?.src ?? item.image}
+                    alt={item.gallery?.[0]?.alt ?? item.alt}
                     fill
                     sizes="(max-width: 768px) 100vw, 22vw"
                     className="object-cover"
                   />
                 </div>
+                {item.gallery && item.gallery.length > 1 && (
+                  <div
+                    role="group"
+                    aria-label={`${item.title} additional photos`}
+                    className="mb-3 grid w-full grid-cols-4 gap-1"
+                  >
+                    {item.gallery.slice(1).map((photo) => (
+                      <div key={photo.src} className="relative h-12 overflow-hidden bg-cream">
+                        <Image
+                          src={photo.src}
+                          alt={photo.alt}
+                          fill
+                          sizes="(max-width: 768px) 22vw, 6vw"
+                          className="object-cover"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                )}
                 <p className="text-[9px] font-bold uppercase tracking-[.14em] text-royal">{item.location}</p>
                 <h3 className="mt-2 font-display text-2xl leading-tight text-desert">{item.title}</h3>
                 <p className="mt-2 text-xs leading-6 text-desert/65">{item.description}</p>
@@ -125,21 +144,39 @@ export function FeaturedTours() {
               </div>
               {item.tiers && (
                 <div className="grid gap-2 sm:grid-cols-3 md:col-span-3 md:gap-0 md:divide-x md:divide-desert/10">
-                  {[...item.tiers].sort((a, b) => packageTierOrder[a.name] - packageTierOrder[b.name]).map((tier) => (
-                    <div key={tier.name} className="border border-desert/10 bg-cream/50 p-4 sm:border-0 sm:bg-transparent md:flex md:flex-col md:justify-center md:p-5 lg:p-6">
-                      <p className="mb-1 inline-flex border border-gold/40 bg-desert px-2.5 py-1 text-[9px] font-bold uppercase tracking-[.14em] text-white md:hidden">{tier.name}</p>
-                      <p className="mt-1 font-display text-lg text-desert md:mt-0 md:text-base lg:text-lg">{tier.price}</p>
-                      <p className="mt-2 text-[11px] leading-5 text-desert/65">{tier.details}</p>
-                      <details className="mt-4 border-t border-desert/10 pt-3">
-                        <summary className="cursor-pointer text-[9px] font-bold uppercase tracking-[.12em] text-red-800 marker:text-gold">
-                          Package key points
-                        </summary>
-                        <ul className="mt-3 list-disc space-y-1.5 pl-4 text-[11px] leading-5 text-desert/65 marker:text-gold">
-                          {tier.keyPoints.map((point) => <li key={point}>{point}</li>)}
-                        </ul>
-                      </details>
-                    </div>
-                  ))}
+                  {[...item.tiers]
+                    .sort((a, b) => packageTierOrder[a.name] - packageTierOrder[b.name])
+                    .map((tier) => {
+                      const tierGallery = item.gallery;
+                      const tierImage = tierGallery?.length
+                        ? tierGallery[packageTierOrder[tier.name] % tierGallery.length]
+                        : { src: item.image, alt: item.alt };
+
+                      return (
+                        <div key={tier.name} className="border border-desert/10 bg-cream/50 p-4 sm:border-0 sm:bg-transparent md:flex md:flex-col md:justify-center md:p-5 lg:p-6">
+                          <p className="mb-1 inline-flex border border-gold/40 bg-desert px-2.5 py-1 text-[9px] font-bold uppercase tracking-[.14em] text-white md:hidden">{tier.name}</p>
+                          <div className="relative mb-3 h-24 overflow-hidden bg-cream">
+                            <Image
+                              src={tierImage.src}
+                              alt={tierImage.alt}
+                              fill
+                              sizes="(max-width: 640px) 100vw, (max-width: 768px) 30vw, 22vw"
+                              className="object-cover"
+                            />
+                          </div>
+                          <p className="mt-1 font-display text-lg text-desert md:mt-0 md:text-base lg:text-lg">{tier.price}</p>
+                          <p className="mt-2 text-[11px] leading-5 text-desert/65">{tier.details}</p>
+                          <details className="mt-4 border-t border-desert/10 pt-3">
+                            <summary className="cursor-pointer text-[9px] font-bold uppercase tracking-[.12em] text-red-800 marker:text-gold">
+                              Package key points
+                            </summary>
+                            <ul className="mt-3 list-disc space-y-1.5 pl-4 text-[11px] leading-5 text-desert/65 marker:text-gold">
+                              {tier.keyPoints.map((point) => <li key={point}>{point}</li>)}
+                            </ul>
+                          </details>
+                        </div>
+                      );
+                    })}
                 </div>
               )}
             </motion.article>
