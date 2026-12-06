@@ -10,6 +10,14 @@ export type RajasthanPackage = {
   price: string;
   highlighted?: boolean;
   href?: string;
+  budgetNote?: string;
+  tiers?: PackageTier[];
+};
+
+export type PackageTier = {
+  name: "Premium" | "Economy" | "Standard";
+  price: string;
+  details: string;
 };
 
 export type PackageSection = {
@@ -33,13 +41,19 @@ export const jaisalmerPackageSection: PackageSection = {
     {
       title: "Destination Wedding",
       location: "Jaisalmer",
-      description: "Plan a celebration in Jaisalmer's golden desert setting, with venue, guest-stay and event options arranged to suit your plans.",
+      description: "Plan a Jaisalmer celebration with pre-wedding and wedding photography, 20+ catering options, city transport and venue support.",
       image: photo("photo-1599661046827-dacff0c0f09a"),
       alt: "Golden sandstone heritage setting in Jaisalmer",
       badge: "Destination wedding",
       price: "Request a quote",
       highlighted: true,
       href: "/tours/jaisalmer/experiences/destination-wedding",
+      budgetNote: "Estimated event budget: ₹50–60 lakh",
+      tiers: [
+        { name: "Premium", price: "Custom quote", details: "Plan the celebration and inclusions around your event." },
+        { name: "Economy", price: "Custom quote", details: "Plan the celebration and inclusions around your event." },
+        { name: "Standard", price: "Custom quote", details: "Plan the celebration and inclusions around your event." },
+      ],
     },
     {
       title: "Local Life Explore",
@@ -54,24 +68,34 @@ export const jaisalmerPackageSection: PackageSection = {
     {
       title: "Stranger Group Trip",
       location: "Jaisalmer · Sam Dunes",
-      description: "Share a Jaisalmer getaway with other travellers and discover the Golden City and desert together.",
+      description: "Share a two-day, one-night Jaisalmer getaway with other travellers and discover the Golden City and desert together.",
       image: photo("photo-1511632765486-a01980e01a18"),
       alt: "A group sharing an outdoor travel experience",
       badge: "Group journey",
       price: "Request a quote",
       highlighted: true,
       href: "/packages#enquire",
+      tiers: [
+        { name: "Premium", price: "₹12,999", details: "4–5 star stay, meals, camel and jeep safari, pickup and drop." },
+        { name: "Economy", price: "₹6,499", details: "Stay, dinner and four meals, camel and jeep safari." },
+        { name: "Standard", price: "₹8,999", details: "2–3 star stay, meals, camel and jeep safari, pickup and drop." },
+      ],
     },
     {
       title: "Stranger Trekking Group",
       location: "Jaisalmer · Thar Desert",
-      description: "Join a guided group walk across desert trails, with route and arrangements planned for your visit.",
+      description: "Join a guided desert trek with four meals, camp and other equipment, and energy support based on your selected tier.",
       image: photo("photo-1509316785289-025f5b846b35"),
       alt: "Walking trails through the Thar Desert",
       badge: "Trekking group",
       price: "Request a quote",
       highlighted: true,
       href: "/tours/jaisalmer/experiences/desert-trekking",
+      tiers: [
+        { name: "Premium", price: "₹14,999", details: "Complete energy support, hydration and premium snacks." },
+        { name: "Economy", price: "₹7,999", details: "Hydration and basic snacks." },
+        { name: "Standard", price: "₹12,999", details: "Hydration, snacks and energy support." },
+      ],
     },
     {
       title: "Booking Group",
@@ -84,15 +108,20 @@ export const jaisalmerPackageSection: PackageSection = {
       href: "/packages#enquire",
     },
     {
-      title: "Film & Movies / Sports Team",
+      title: "Film & Movies Sport Team",
       location: "Jaisalmer",
-      description: "A flexible Jaisalmer trip for creative crews and sports teams, planned around your group's requirements.",
+      description: "Custom support for film crews and sports teams, including accommodation, desert camps, camel arrangements, vehicles, transport and local artists.",
       image: photo("photo-1511632765486-a01980e01a18"),
       alt: "A team enjoying an outdoor group trip",
       badge: "Team journey",
       price: "Request a quote",
       highlighted: true,
       href: "/packages#enquire",
+      tiers: [
+        { name: "Premium", price: "Custom quote", details: "Contact us to plan services for your crew or team." },
+        { name: "Economy", price: "Custom quote", details: "Contact us to plan services for your crew or team." },
+        { name: "Standard", price: "Custom quote", details: "Contact us to plan services for your crew or team." },
+      ],
     },
     {
       title: "Desert Caravan",
