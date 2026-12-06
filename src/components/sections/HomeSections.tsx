@@ -105,6 +105,16 @@ export function FeaturedTours() {
                 <h3 className="mt-2 font-display text-2xl leading-tight text-desert">{item.title}</h3>
                 <p className="mt-2 text-xs leading-6 text-desert/65">{item.description}</p>
                 {item.budgetNote && <p className="mt-3 text-xs font-semibold text-royal">{item.budgetNote}</p>}
+                {item.keyPoints && item.keyPoints.length > 0 && (
+                  <details className="mt-4 border-t border-desert/10 pt-3">
+                    <summary className="cursor-pointer text-[10px] font-bold uppercase tracking-[.12em] text-royal marker:text-gold">
+                      Package key points
+                    </summary>
+                    <ul className="mt-3 list-disc space-y-1.5 pl-4 text-[11px] leading-5 text-desert/65 marker:text-gold">
+                      {item.keyPoints.map((point) => <li key={point}>{point}</li>)}
+                    </ul>
+                  </details>
+                )}
                 <Link
                   href={item.href ?? "/packages#enquire"}
                   className="mt-4 inline-flex min-h-10 items-center gap-2 text-[9px] font-bold uppercase tracking-[.12em] text-royal transition hover:text-desert"

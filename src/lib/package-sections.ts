@@ -11,6 +11,7 @@ export type RajasthanPackage = {
   highlighted?: boolean;
   href?: string;
   budgetNote?: string;
+  keyPoints?: string[];
   tiers?: PackageTier[];
 };
 
@@ -49,10 +50,16 @@ export const jaisalmerPackageSection: PackageSection = {
       highlighted: true,
       href: "/tours/jaisalmer/experiences/destination-wedding",
       budgetNote: "Estimated event budget: ₹50–60 lakh",
+      keyPoints: [
+        "Pre-wedding and wedding photography",
+        "20+ catering options",
+        "City transport coordination",
+        "Venue support for your celebration",
+      ],
       tiers: [
-        { name: "Premium", price: "Custom quote", details: "Plan the celebration and inclusions around your event." },
-        { name: "Economy", price: "Custom quote", details: "Plan the celebration and inclusions around your event." },
-        { name: "Standard", price: "Custom quote", details: "Plan the celebration and inclusions around your event." },
+        { name: "Premium", price: "Custom quote", details: "Discuss a bespoke celebration plan shaped around your event and preferred services." },
+        { name: "Economy", price: "Custom quote", details: "Prioritise the essentials with a celebration plan shaped around your budget." },
+        { name: "Standard", price: "Custom quote", details: "Balance your venue and service choices around your guest list and event." },
       ],
     },
     {
@@ -75,6 +82,12 @@ export const jaisalmerPackageSection: PackageSection = {
       price: "Request a quote",
       highlighted: true,
       href: "/packages#enquire",
+      keyPoints: [
+        "Two-day, one-night shared Jaisalmer trip",
+        "Explore the Golden City and Sam Dunes",
+        "Camel and jeep safari options",
+        "Stay, meals and transfers vary by tier",
+      ],
       tiers: [
         { name: "Premium", price: "₹12,999", details: "4–5 star stay, meals, camel and jeep safari, pickup and drop." },
         { name: "Economy", price: "₹6,499", details: "Stay, dinner and four meals, camel and jeep safari." },
@@ -91,6 +104,12 @@ export const jaisalmerPackageSection: PackageSection = {
       price: "Request a quote",
       highlighted: true,
       href: "/tours/jaisalmer/experiences/desert-trekking",
+      keyPoints: [
+        "Guided trek through the Thar Desert",
+        "Four meals, camp and equipment",
+        "Hydration, snacks and energy support depend on the selected tier",
+        "Confirm route and arrangements when enquiring",
+      ],
       tiers: [
         { name: "Premium", price: "₹14,999", details: "Complete energy support, hydration and premium snacks." },
         { name: "Economy", price: "₹7,999", details: "Hydration and basic snacks." },
@@ -117,10 +136,16 @@ export const jaisalmerPackageSection: PackageSection = {
       price: "Request a quote",
       highlighted: true,
       href: "/packages#enquire",
+      keyPoints: [
+        "Accommodation and desert camp arrangements",
+        "Camel and vehicle coordination",
+        "Transport support",
+        "Local artist arrangements for your production or team",
+      ],
       tiers: [
-        { name: "Premium", price: "Custom quote", details: "Contact us to plan services for your crew or team." },
-        { name: "Economy", price: "Custom quote", details: "Contact us to plan services for your crew or team." },
-        { name: "Standard", price: "Custom quote", details: "Contact us to plan services for your crew or team." },
+        { name: "Premium", price: "Custom quote", details: "Plan expanded crew or team requirements with services tailored to your schedule." },
+        { name: "Economy", price: "Custom quote", details: "Focus on essential crew or team arrangements to suit your production budget." },
+        { name: "Standard", price: "Custom quote", details: "Arrange a balanced set of crew or team services around your itinerary." },
       ],
     },
     {
