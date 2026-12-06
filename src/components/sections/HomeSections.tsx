@@ -12,6 +12,7 @@ import { localPhoto } from "@/lib/local-images";
 import type { BlogPost, Testimonial } from "@/types";
 
 const reveal = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0 } };
+const packageTierOrder = { Economy: 0, Standard: 1, Premium: 2 };
 
 export function WelcomeSection() {
   return <section id="welcome" className="overflow-hidden bg-paper py-24 sm:py-32"><div className="mx-auto grid max-w-[1200px] items-center gap-14 px-6 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:gap-20">
@@ -36,7 +37,7 @@ export function WhyChooseUs() {
 
 export function FeaturedTours() {
   const packages = jaisalmerPackageSection.packages;
-  const highlights = jaisalmerPackageSection.packages.filter((item) => item.tiers);
+  const highlights = packages;
 
   return (
     <>
@@ -75,11 +76,11 @@ export function FeaturedTours() {
           title="Find the right way to travel together."
           description="Compare package options at a glance, then get in touch to plan the details."
         />
-        <div className="mb-3 hidden items-center text-[9px] font-bold uppercase tracking-[.16em] text-desert/50 md:grid md:grid-cols-[minmax(13rem,1fr)_repeat(3,minmax(0,1fr))]">
-          <span className="px-6">Package</span>
-          <span className="px-5">Premium</span>
-          <span className="px-5">Economy</span>
-          <span className="px-5">Standard</span>
+        <div className="mb-4 hidden overflow-hidden border-b-2 border-gold bg-desert text-[10px] font-bold uppercase tracking-[.16em] text-white shadow-sm md:grid md:grid-cols-[minmax(13rem,1fr)_repeat(3,minmax(0,1fr))]">
+          <span className="px-6 py-3.5 text-left">Package</span>
+          <span className="border-l border-white/15 px-5 py-3.5 text-center">Economy</span>
+          <span className="border-l border-white/15 px-5 py-3.5 text-center">Standard</span>
+          <span className="border-l border-white/15 px-5 py-3.5 text-center">Premium</span>
         </div>
         <div className="space-y-4">
           {highlights.map((item, index) => (
@@ -105,6 +106,16 @@ export function FeaturedTours() {
                 <h3 className="mt-2 font-display text-2xl leading-tight text-desert">{item.title}</h3>
                 <p className="mt-2 text-xs leading-6 text-desert/65">{item.description}</p>
                 {item.budgetNote && <p className="mt-3 text-xs font-semibold text-royal">{item.budgetNote}</p>}
+                {item.keyPoints && item.keyPoints.length > 0 && (
+                  <details className="mt-4 w-full border-t border-desert/10 pt-3">
+                    <summary className="cursor-pointer text-[9px] font-bold uppercase tracking-[.12em] text-red-800 marker:text-gold">
+                      Package key points
+                    </summary>
+                    <ul className="mt-3 list-disc space-y-1.5 pl-4 text-[11px] leading-5 text-desert/65 marker:text-gold">
+                      {item.keyPoints.map((point) => <li key={point}>{point}</li>)}
+                    </ul>
+                  </details>
+                )}
                 <Link
                   href={item.href ?? "/packages#enquire"}
                   className="mt-4 inline-flex min-h-10 items-center gap-2 text-[9px] font-bold uppercase tracking-[.12em] text-royal transition hover:text-desert"
@@ -114,9 +125,9 @@ export function FeaturedTours() {
               </div>
               {item.tiers && (
                 <div className="grid gap-2 sm:grid-cols-3 md:col-span-3 md:gap-0 md:divide-x md:divide-desert/10">
-                  {item.tiers.map((tier) => (
+                  {[...item.tiers].sort((a, b) => packageTierOrder[a.name] - packageTierOrder[b.name]).map((tier) => (
                     <div key={tier.name} className="border border-desert/10 bg-cream/50 p-4 sm:border-0 sm:bg-transparent md:flex md:flex-col md:justify-center md:p-5 lg:p-6">
-                      <p className="text-[9px] font-bold uppercase tracking-[.14em] text-royal md:hidden">{tier.name}</p>
+                      <p className="mb-1 inline-flex border border-gold/40 bg-desert px-2.5 py-1 text-[9px] font-bold uppercase tracking-[.14em] text-white md:hidden">{tier.name}</p>
                       <p className="mt-1 font-display text-lg text-desert md:mt-0 md:text-base lg:text-lg">{tier.price}</p>
                       <p className="mt-2 text-[11px] leading-5 text-desert/65">{tier.details}</p>
                       <details className="mt-4 border-t border-desert/10 pt-3">
