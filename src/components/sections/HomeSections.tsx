@@ -7,7 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Compass, HeartHandshake, Landmark, Leaf, MapPin, Star, X } from "lucide-react";
 import SectionHeading from "@/components/ui/SectionHeading";
 import AnimatedButton from "@/components/ui/AnimatedButton";
-import { jaisalmerPackageSection } from "@/lib/package-sections";
+import { jaisalmerPackageSection, mountAbuPackageSection } from "@/lib/package-sections";
 import { localPhoto } from "@/lib/local-images";
 import type { BlogPost, Testimonial } from "@/types";
 
@@ -36,153 +36,161 @@ export function WhyChooseUs() {
 }
 
 export function FeaturedTours() {
-  const packages = jaisalmerPackageSection.packages;
-  const highlights = packages;
+  const packageSections = [jaisalmerPackageSection, mountAbuPackageSection];
 
   return (
     <>
-      <section id="jaisalmer-package-collection" className="bg-paper py-20 sm:py-24">
+      <section id="package-collection" className="bg-paper py-20 sm:py-24">
         <div className="mx-auto max-w-[1800px] px-6 sm:px-8 lg:px-10">
           <p className="eyebrow">Explore our packages</p>
-          <h2 className="section-title mt-3 !text-[clamp(2rem,4vw,4.5rem)]"> Jaisalmer package collection</h2>
-          <div className="mt-7 grid gap-[18px] sm:grid-cols-2 lg:grid-cols-4">
-            {packages.map((item, index) => (
-              <motion.article
-                key={item.title}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.1 }}
-                transition={{ duration: 0.35, delay: (index % 4) * 0.05 }}
-                whileHover={{ y: -2 }}
-              >
-                <Link
-                  href={item.href ?? "/packages#enquire"}
-                  aria-label={`Explore ${item.title}`}
-                  className={`flex min-h-[122px] items-center justify-between gap-3 border px-6 py-5 font-display text-xl leading-tight transition sm:text-[1.75rem] ${item.highlighted ? "border-red-700 bg-red-700 text-white shadow-[0_10px_24px_rgba(185,28,28,.16)] hover:bg-red-800" : "border-desert/10 bg-white text-desert hover:border-gold hover:text-royal"}`}
-                >
-                  <span>{item.title}</span>
-                  <ArrowRight size={18} className="shrink-0" />
-                </Link>
-              </motion.article>
-            ))}
-          </div>
+          <h2 className="section-title mt-3 !text-[clamp(2rem,4vw,4.5rem)]">Rajasthan package collection</h2>
+          {packageSections.map((section) => (
+            <div key={section.id} className="mt-10 first:mt-7">
+              <h3 className="font-display text-2xl text-desert">{section.navLabel}</h3>
+              <div className="mt-4 grid gap-[18px] sm:grid-cols-2 lg:grid-cols-4">
+                {section.packages.map((item, index) => (
+                  <motion.article
+                    key={item.title}
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.1 }}
+                    transition={{ duration: 0.35, delay: (index % 4) * 0.05 }}
+                    whileHover={{ y: -2 }}
+                  >
+                    <Link
+                      href={item.href ?? "/packages#enquire"}
+                      aria-label={`Explore ${item.title}`}
+                      className={`flex min-h-[122px] items-center justify-between gap-3 border px-6 py-5 font-display text-xl leading-tight transition sm:text-[1.75rem] ${item.highlighted ? "border-red-700 bg-red-700 text-white shadow-[0_10px_24px_rgba(185,28,28,.16)] hover:bg-red-800" : "border-desert/10 bg-white text-desert hover:border-gold hover:text-royal"}`}
+                    >
+                      <span>{item.title}</span>
+                      <ArrowRight size={18} className="shrink-0" />
+                    </Link>
+                  </motion.article>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
-      <section id="jaisalmer-packages" className="bg-cream py-20 sm:py-24">
+      <section id="package-highlights" className="bg-cream py-20 sm:py-24">
       <div className="mx-auto max-w-[1800px] px-6 sm:px-8 lg:px-10">
-        <SectionHeading
-          eyebrow="Jaisalmer package highlights"
-          title="Find the right way to travel together."
-          description="Compare package options at a glance, then get in touch to plan the details."
-        />
-        <div className="mb-4 hidden overflow-hidden border-b-2 border-gold bg-desert text-[10px] font-bold uppercase tracking-[.16em] text-white shadow-sm lg:grid lg:grid-cols-[minmax(13rem,1fr)_repeat(4,minmax(0,1fr))]">
-          <span className="px-6 py-3.5 text-left">Package</span>
-          <span className="border-l border-white/15 px-5 py-3.5 text-center">Economy</span>
-          <span className="border-l border-white/15 px-5 py-3.5 text-center">Standard</span>
-          <span className="border-l border-white/15 px-5 py-3.5 text-center">Premium</span>
-          <span className="border-l border-white/15 px-5 py-3.5 text-center">Custom</span>
-        </div>
-        <div className="space-y-4">
-          {highlights.map((item, index) => (
-            <motion.article
-              key={item.title}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.35, delay: index * 0.05 }}
-              className="grid gap-4 border border-desert/10 bg-white p-4 shadow-[0_8px_24px_rgba(62,42,30,.05)] sm:p-5 lg:grid-cols-[minmax(13rem,1fr)_repeat(4,minmax(0,1fr))] lg:gap-0 lg:p-0"
-            >
-              <div className="flex flex-col items-start justify-center md:p-6">
-                <div className="relative mb-4 aspect-[16/8] w-full overflow-hidden bg-cream">
-                  <Image
-                    src={item.gallery?.[0]?.src ?? item.image}
-                    alt={item.gallery?.[0]?.alt ?? item.alt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 22vw"
-                    className="object-cover"
-                  />
-                </div>
-                {item.gallery && item.gallery.length > 1 && (
-                  <div
-                    role="group"
-                    aria-label={`${item.title} additional photos`}
-                    className="mb-3 grid w-full grid-cols-4 gap-1"
-                  >
-                    {item.gallery.slice(1).map((photo) => (
-                      <div key={photo.src} className="relative h-12 overflow-hidden bg-cream">
-                        <Image
-                          src={photo.src}
-                          alt={photo.alt}
-                          fill
-                          sizes="(max-width: 768px) 22vw, 6vw"
-                          className="object-cover"
-                        />
-                      </div>
-                    ))}
-                  </div>
-                )}
-                <p className="text-[9px] font-bold uppercase tracking-[.14em] text-royal">{item.location}</p>
-                <h3 className="mt-2 font-display text-2xl leading-tight text-desert">{item.title}</h3>
-                <p className="mt-2 text-xs leading-6 text-desert/65">{item.description}</p>
-                {item.budgetNote && <p className="mt-3 text-xs font-semibold text-royal">{item.budgetNote}</p>}
-                {item.keyPoints && item.keyPoints.length > 0 && (
-                  <details className="mt-4 w-full border-t border-desert/10 pt-3">
-                    <summary className="cursor-pointer text-[9px] font-bold uppercase tracking-[.12em] text-red-800 marker:text-gold">
-                      Package key points
-                    </summary>
-                    <ul className="mt-3 list-disc space-y-1.5 pl-4 text-[11px] leading-5 text-desert/65 marker:text-gold">
-                      {item.keyPoints.map((point) => <li key={point}>{point}</li>)}
-                    </ul>
-                  </details>
-                )}
-                <Link
-                  href={item.href ?? "/packages#enquire"}
-                  className="mt-4 inline-flex min-h-10 items-center gap-2 text-[9px] font-bold uppercase tracking-[.12em] text-royal transition hover:text-desert"
+        {packageSections.map((section) => (
+          <div key={section.id} id={section.id === "jaisalmer-experiences" ? "jaisalmer-packages" : `${section.id}-comparison`} className="scroll-mt-32">
+            <SectionHeading
+              eyebrow={`${section.navLabel} highlights`}
+              title={section.title}
+              description={section.description}
+            />
+            <div className="mb-4 hidden overflow-hidden border-b-2 border-gold bg-desert text-[10px] font-bold uppercase tracking-[.16em] text-white shadow-sm lg:grid lg:grid-cols-[minmax(13rem,1fr)_repeat(4,minmax(0,1fr))]">
+              <span className="px-6 py-3.5 text-left">Package</span>
+              <span className="border-l border-white/15 px-5 py-3.5 text-center">Economy</span>
+              <span className="border-l border-white/15 px-5 py-3.5 text-center">Standard</span>
+              <span className="border-l border-white/15 px-5 py-3.5 text-center">Premium</span>
+              <span className="border-l border-white/15 px-5 py-3.5 text-center">Custom</span>
+            </div>
+            <div className="space-y-4">
+              {section.packages.map((item, index) => (
+                <motion.article
+                  key={item.title}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.35, delay: index * 0.05 }}
+                  className="grid gap-4 border border-desert/10 bg-white p-4 shadow-[0_8px_24px_rgba(62,42,30,.05)] sm:p-5 lg:grid-cols-[minmax(13rem,1fr)_repeat(4,minmax(0,1fr))] lg:gap-0 lg:p-0"
                 >
-                  Enquire <ArrowRight size={14} />
-                </Link>
-              </div>
-              {item.tiers && (
-                <div className="grid gap-2 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-desert/10">
-                  {[...item.tiers]
-                    .sort((a, b) => packageTierOrder[a.name] - packageTierOrder[b.name])
-                    .map((tier) => {
-                      const tierGallery = item.gallery;
-                      const tierImage = tierGallery?.length
-                        ? tierGallery[packageTierOrder[tier.name] % tierGallery.length]
-                        : { src: item.image, alt: item.alt };
-
-                      return (
-                        <div key={tier.name} className="border border-desert/10 bg-cream/50 p-4 sm:border-0 sm:bg-transparent lg:flex lg:flex-col lg:justify-center lg:p-5 xl:p-6">
-                          <p className="mb-1 inline-flex border border-gold/40 bg-desert px-2.5 py-1 text-[9px] font-bold uppercase tracking-[.14em] text-white lg:hidden">{tier.name}</p>
-                          <div className="relative mb-3 h-24 overflow-hidden bg-cream">
+                  <div className="flex flex-col items-start justify-center md:p-6">
+                    <div className="relative mb-4 aspect-[16/8] w-full overflow-hidden bg-cream">
+                      <Image
+                        src={item.gallery?.[0]?.src ?? item.image}
+                        alt={item.gallery?.[0]?.alt ?? item.alt}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 22vw"
+                        className="object-cover"
+                      />
+                    </div>
+                    {item.gallery && item.gallery.length > 1 && (
+                      <div
+                        role="group"
+                        aria-label={`${item.title} additional photos`}
+                        className="mb-3 grid w-full grid-cols-4 gap-1"
+                      >
+                        {item.gallery.slice(1).map((photo) => (
+                          <div key={photo.src} className="relative h-12 overflow-hidden bg-cream">
                             <Image
-                              src={tierImage.src}
-                              alt={tierImage.alt}
+                              src={photo.src}
+                              alt={photo.alt}
                               fill
-                              sizes="(max-width: 640px) 100vw, (max-width: 768px) 30vw, 22vw"
+                              sizes="(max-width: 768px) 22vw, 6vw"
                               className="object-cover"
                             />
                           </div>
-                          <p className="mt-1 font-display text-lg text-desert lg:mt-0 lg:text-base xl:text-lg">{tier.price}</p>
-                          <p className="mt-2 text-[11px] leading-5 text-desert/65">{tier.details}</p>
-                          <details className="mt-4 border-t border-desert/10 pt-3">
-                            <summary className="cursor-pointer text-[9px] font-bold uppercase tracking-[.12em] text-red-800 marker:text-gold">
-                              Package key points
-                            </summary>
-                            <ul className="mt-3 list-disc space-y-1.5 pl-4 text-[11px] leading-5 text-desert/65 marker:text-gold">
-                              {tier.keyPoints.map((point) => <li key={point}>{point}</li>)}
-                            </ul>
-                          </details>
-                        </div>
-                      );
-                    })}
-                </div>
-              )}
-            </motion.article>
-          ))}
-        </div>
+                        ))}
+                      </div>
+                    )}
+                    <p className="text-[9px] font-bold uppercase tracking-[.14em] text-royal">{item.location}</p>
+                    <h3 className="mt-2 font-display text-2xl leading-tight text-desert">{item.title}</h3>
+                    <p className="mt-2 text-xs leading-6 text-desert/65">{item.description}</p>
+                    {item.budgetNote && <p className="mt-3 text-xs font-semibold text-royal">{item.budgetNote}</p>}
+                    {item.keyPoints && item.keyPoints.length > 0 && (
+                      <details className="mt-4 w-full border-t border-desert/10 pt-3">
+                        <summary className="cursor-pointer text-[9px] font-bold uppercase tracking-[.12em] text-red-800 marker:text-gold">
+                          Package key points
+                        </summary>
+                        <ul className="mt-3 list-disc space-y-1.5 pl-4 text-[11px] leading-5 text-desert/65">
+                          {item.keyPoints.map((point) => <li key={point}>{point}</li>)}
+                        </ul>
+                      </details>
+                    )}
+                    <Link
+                      href={item.href ?? "/packages#enquire"}
+                      className="mt-4 inline-flex min-h-10 items-center gap-2 text-[9px] font-bold uppercase tracking-[.12em] text-royal transition hover:text-desert"
+                    >
+                      Enquire <ArrowRight size={14} />
+                    </Link>
+                  </div>
+                  {item.tiers && (
+                    <div className="grid gap-2 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-desert/10">
+                      {[...item.tiers]
+                        .sort((a, b) => packageTierOrder[a.name] - packageTierOrder[b.name])
+                        .map((tier) => {
+                          const tierGallery = item.gallery;
+                          const tierImage = tierGallery?.length
+                            ? tierGallery[packageTierOrder[tier.name] % tierGallery.length]
+                            : { src: item.image, alt: item.alt };
+
+                          return (
+                            <div key={tier.name} className="border border-desert/10 bg-cream/50 p-4 sm:border-0 sm:bg-transparent lg:flex lg:flex-col lg:justify-center lg:p-5 xl:p-6">
+                              <p className="mb-1 inline-flex border border-gold/40 bg-desert px-2.5 py-1 text-[9px] font-bold uppercase tracking-[.14em] text-white lg:hidden">{tier.name}</p>
+                              <div className="relative mb-3 h-24 overflow-hidden bg-cream">
+                                <Image
+                                  src={tierImage.src}
+                                  alt={tierImage.alt}
+                                  fill
+                                  sizes="(max-width: 640px) 100vw, (max-width: 768px) 30vw, 22vw"
+                                  className="object-cover"
+                                />
+                              </div>
+                              <p className="mt-1 font-display text-lg text-desert lg:mt-0 lg:text-base xl:text-lg">{tier.price}</p>
+                              <p className="mt-2 text-[11px] leading-5 text-desert/65">{tier.details}</p>
+                              <details className="mt-4 border-t border-desert/10 pt-3">
+                                <summary className="cursor-pointer text-[9px] font-bold uppercase tracking-[.12em] text-red-800 marker:text-gold">
+                                  Package key points
+                                </summary>
+                                <ul className="mt-3 list-disc space-y-1.5 pl-4 text-[11px] leading-5 text-desert/65 marker:text-gold">
+                                  {tier.keyPoints.map((point) => <li key={point}>{point}</li>)}
+                                </ul>
+                              </details>
+                            </div>
+                          );
+                        })}
+                    </div>
+                  )}
+                </motion.article>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
       </section>
     </>
