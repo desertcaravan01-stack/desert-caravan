@@ -12,7 +12,7 @@ import { localPhoto } from "@/lib/local-images";
 import type { BlogPost, Testimonial } from "@/types";
 
 const reveal = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0 } };
-const packageTierOrder = { Economy: 0, Standard: 1, Premium: 2 };
+const packageTierOrder = { Economy: 0, Standard: 1, Premium: 2, Custom: 3 };
 
 export function WelcomeSection() {
   return <section id="welcome" className="overflow-hidden bg-paper py-24 sm:py-32"><div className="mx-auto grid max-w-[1200px] items-center gap-14 px-6 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:gap-20">
@@ -70,17 +70,18 @@ export function FeaturedTours() {
       </section>
 
       <section id="jaisalmer-packages" className="bg-cream py-20 sm:py-24">
-      <div className="mx-auto max-w-[1200px] px-6 sm:px-8">
+      <div className="mx-auto max-w-[1800px] px-6 sm:px-8 lg:px-10">
         <SectionHeading
           eyebrow="Jaisalmer package highlights"
           title="Find the right way to travel together."
           description="Compare package options at a glance, then get in touch to plan the details."
         />
-        <div className="mb-4 hidden overflow-hidden border-b-2 border-gold bg-desert text-[10px] font-bold uppercase tracking-[.16em] text-white shadow-sm md:grid md:grid-cols-[minmax(13rem,1fr)_repeat(3,minmax(0,1fr))]">
+        <div className="mb-4 hidden overflow-hidden border-b-2 border-gold bg-desert text-[10px] font-bold uppercase tracking-[.16em] text-white shadow-sm lg:grid lg:grid-cols-[minmax(13rem,1fr)_repeat(4,minmax(0,1fr))]">
           <span className="px-6 py-3.5 text-left">Package</span>
           <span className="border-l border-white/15 px-5 py-3.5 text-center">Economy</span>
           <span className="border-l border-white/15 px-5 py-3.5 text-center">Standard</span>
           <span className="border-l border-white/15 px-5 py-3.5 text-center">Premium</span>
+          <span className="border-l border-white/15 px-5 py-3.5 text-center">Custom</span>
         </div>
         <div className="space-y-4">
           {highlights.map((item, index) => (
@@ -90,7 +91,7 @@ export function FeaturedTours() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.35, delay: index * 0.05 }}
-              className="grid gap-4 border border-desert/10 bg-white p-4 shadow-[0_8px_24px_rgba(62,42,30,.05)] sm:p-5 md:grid-cols-[minmax(13rem,1fr)_repeat(3,minmax(0,1fr))] md:gap-0 md:p-0"
+              className="grid gap-4 border border-desert/10 bg-white p-4 shadow-[0_8px_24px_rgba(62,42,30,.05)] sm:p-5 lg:grid-cols-[minmax(13rem,1fr)_repeat(4,minmax(0,1fr))] lg:gap-0 lg:p-0"
             >
               <div className="flex flex-col items-start justify-center md:p-6">
                 <div className="relative mb-4 aspect-[16/8] w-full overflow-hidden bg-cream">
@@ -143,7 +144,7 @@ export function FeaturedTours() {
                 </Link>
               </div>
               {item.tiers && (
-                <div className="grid gap-2 sm:grid-cols-3 md:col-span-3 md:gap-0 md:divide-x md:divide-desert/10">
+                <div className="grid gap-2 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-desert/10">
                   {[...item.tiers]
                     .sort((a, b) => packageTierOrder[a.name] - packageTierOrder[b.name])
                     .map((tier) => {
@@ -153,8 +154,8 @@ export function FeaturedTours() {
                         : { src: item.image, alt: item.alt };
 
                       return (
-                        <div key={tier.name} className="border border-desert/10 bg-cream/50 p-4 sm:border-0 sm:bg-transparent md:flex md:flex-col md:justify-center md:p-5 lg:p-6">
-                          <p className="mb-1 inline-flex border border-gold/40 bg-desert px-2.5 py-1 text-[9px] font-bold uppercase tracking-[.14em] text-white md:hidden">{tier.name}</p>
+                        <div key={tier.name} className="border border-desert/10 bg-cream/50 p-4 sm:border-0 sm:bg-transparent lg:flex lg:flex-col lg:justify-center lg:p-5 xl:p-6">
+                          <p className="mb-1 inline-flex border border-gold/40 bg-desert px-2.5 py-1 text-[9px] font-bold uppercase tracking-[.14em] text-white lg:hidden">{tier.name}</p>
                           <div className="relative mb-3 h-24 overflow-hidden bg-cream">
                             <Image
                               src={tierImage.src}
@@ -164,7 +165,7 @@ export function FeaturedTours() {
                               className="object-cover"
                             />
                           </div>
-                          <p className="mt-1 font-display text-lg text-desert md:mt-0 md:text-base lg:text-lg">{tier.price}</p>
+                          <p className="mt-1 font-display text-lg text-desert lg:mt-0 lg:text-base xl:text-lg">{tier.price}</p>
                           <p className="mt-2 text-[11px] leading-5 text-desert/65">{tier.details}</p>
                           <details className="mt-4 border-t border-desert/10 pt-3">
                             <summary className="cursor-pointer text-[9px] font-bold uppercase tracking-[.12em] text-red-800 marker:text-gold">
