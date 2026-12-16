@@ -1,13 +1,13 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Compass, HeartHandshake, Landmark, Leaf, MapPin, Star, X } from "lucide-react";
 import SectionHeading from "@/components/ui/SectionHeading";
 import AnimatedButton from "@/components/ui/AnimatedButton";
-import { jaisalmerPackageSection, mountAbuPackageSection } from "@/lib/package-sections";
+import { jaisalmerPackageSection, mountAbuPackageSection, type RajasthanPackage } from "@/lib/package-sections";
 import { localPhoto } from "@/lib/local-images";
 import type { BlogPost, Testimonial } from "@/types";
 
@@ -47,7 +47,7 @@ export function FeaturedTours() {
           {packageSections.map((section) => (
             <div key={section.id} className="mt-10 first:mt-7">
               <h3 className="font-display text-2xl text-desert">{section.navLabel}</h3>
-              <div className="mt-4 grid gap-[18px] sm:grid-cols-2 lg:grid-cols-4">
+              <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
                 {section.packages.map((item, index) => (
                   <motion.article
                     key={item.title}
@@ -60,10 +60,10 @@ export function FeaturedTours() {
                     <Link
                       href={item.href ?? "/packages#enquire"}
                       aria-label={`Explore ${item.title}`}
-                      className={`flex min-h-[122px] items-center justify-between gap-3 border px-6 py-5 font-display text-xl leading-tight transition sm:text-[1.75rem] ${item.highlighted ? "border-red-700 bg-red-700 text-white shadow-[0_10px_24px_rgba(185,28,28,.16)] hover:bg-red-800" : "border-desert/10 bg-white text-desert hover:border-gold hover:text-royal"}`}
+                      className={`flex min-h-[100px] items-center justify-between gap-2 border px-4 py-4 font-display text-base leading-tight transition sm:text-xl ${item.highlighted ? "border-red-700 bg-red-700 text-white shadow-[0_10px_24px_rgba(185,28,28,.16)] hover:bg-red-800" : "border-desert/10 bg-white text-desert hover:border-gold hover:text-royal"}`}
                     >
                       <span>{item.title}</span>
-                      <ArrowRight size={18} className="shrink-0" />
+                      <ArrowRight size={16} className="shrink-0" />
                     </Link>
                   </motion.article>
                 ))}
@@ -82,13 +82,6 @@ export function FeaturedTours() {
               title={section.title}
               description={section.description}
             />
-            <div className="mb-4 hidden overflow-hidden border-b-2 border-gold bg-desert text-[10px] font-bold uppercase tracking-[.16em] text-white shadow-sm lg:grid lg:grid-cols-[minmax(13rem,1fr)_repeat(4,minmax(0,1fr))]">
-              <span className="px-6 py-3.5 text-left">Package</span>
-              <span className="border-l border-white/15 px-5 py-3.5 text-center">Economy</span>
-              <span className="border-l border-white/15 px-5 py-3.5 text-center">Standard</span>
-              <span className="border-l border-white/15 px-5 py-3.5 text-center">Premium</span>
-              <span className="border-l border-white/15 px-5 py-3.5 text-center">Custom</span>
-            </div>
             <div className="space-y-4">
               {section.packages.map((item, index) => (
                 <motion.article
@@ -97,9 +90,9 @@ export function FeaturedTours() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.35, delay: index * 0.05 }}
-                  className="grid gap-4 border border-desert/10 bg-white p-4 shadow-[0_8px_24px_rgba(62,42,30,.05)] sm:p-5 lg:grid-cols-[minmax(13rem,1fr)_repeat(4,minmax(0,1fr))] lg:gap-0 lg:p-0"
+                  className={`grid min-w-0 gap-4 border border-desert/10 bg-white p-4 shadow-[0_8px_24px_rgba(62,42,30,.05)] sm:p-5 lg:gap-0 lg:p-0 ${item.tiers ? "lg:grid-cols-[minmax(15rem,.8fr)_minmax(0,2.2fr)]" : ""}`}
                 >
-                  <div className="flex flex-col items-start justify-center md:p-6">
+                  <div className="flex min-w-0 flex-col items-start justify-center md:p-6">
                     <div className="relative mb-4 aspect-[16/8] w-full overflow-hidden bg-cream">
                       <Image
                         src={item.gallery?.[0]?.src ?? item.image}
@@ -149,43 +142,7 @@ export function FeaturedTours() {
                       Enquire <ArrowRight size={14} />
                     </Link>
                   </div>
-                  {item.tiers && (
-                    <div className="grid gap-2 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-desert/10">
-                      {[...item.tiers]
-                        .sort((a, b) => packageTierOrder[a.name] - packageTierOrder[b.name])
-                        .map((tier) => {
-                          const tierGallery = item.gallery;
-                          const tierImage = tierGallery?.length
-                            ? tierGallery[packageTierOrder[tier.name] % tierGallery.length]
-                            : { src: item.image, alt: item.alt };
-
-                          return (
-                            <div key={tier.name} className="border border-desert/10 bg-cream/50 p-4 sm:border-0 sm:bg-transparent lg:flex lg:flex-col lg:justify-center lg:p-5 xl:p-6">
-                              <p className="mb-1 inline-flex border border-gold/40 bg-desert px-2.5 py-1 text-[9px] font-bold uppercase tracking-[.14em] text-white lg:hidden">{tier.name}</p>
-                              <div className="relative mb-3 h-24 overflow-hidden bg-cream">
-                                <Image
-                                  src={tierImage.src}
-                                  alt={tierImage.alt}
-                                  fill
-                                  sizes="(max-width: 640px) 100vw, (max-width: 768px) 30vw, 22vw"
-                                  className="object-cover"
-                                />
-                              </div>
-                              <p className="mt-1 font-display text-lg text-desert lg:mt-0 lg:text-base xl:text-lg">{tier.price}</p>
-                              <p className="mt-2 text-[11px] leading-5 text-desert/65">{tier.details}</p>
-                              <details className="mt-4 border-t border-desert/10 pt-3">
-                                <summary className="cursor-pointer text-[9px] font-bold uppercase tracking-[.12em] text-red-800 marker:text-gold">
-                                  Package key points
-                                </summary>
-                                <ul className="mt-3 list-disc space-y-1.5 pl-4 text-[11px] leading-5 text-desert/65 marker:text-gold">
-                                  {tier.keyPoints.map((point) => <li key={point}>{point}</li>)}
-                                </ul>
-                              </details>
-                            </div>
-                          );
-                        })}
-                    </div>
-                  )}
+                  {item.tiers && <PackageTierCarousel item={item} />}
                 </motion.article>
               ))}
             </div>
@@ -194,6 +151,88 @@ export function FeaturedTours() {
       </div>
       </section>
     </>
+  );
+}
+
+function PackageTierCarousel({ item }: { item: RajasthanPackage }) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const tiers = [...(item.tiers ?? [])].sort((a, b) => packageTierOrder[a.name] - packageTierOrder[b.name]);
+
+  const move = (direction: -1 | 1) => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const card = track.querySelector<HTMLElement>("[data-tier-card]");
+    const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;
+    track.scrollBy({ left: ((card?.offsetWidth ?? track.clientWidth) + gap) * direction, behavior: "smooth" });
+  };
+
+  return (
+    <div className="min-w-0 border-t border-desert/10 pt-4 lg:border-l lg:border-t-0 lg:pt-5">
+      <div className="mb-3 flex items-center justify-between gap-3 border-b border-desert/10 pb-3 lg:ml-5 lg:mr-5">
+        <p className="text-[9px] font-bold uppercase tracking-[.14em] text-desert/55">Choose your package</p>
+        <div className="flex shrink-0 gap-2" role="group" aria-label={`${item.title} package controls`}>
+          <button
+            type="button"
+            onClick={() => move(-1)}
+            aria-label={`Previous ${item.title} package`}
+            className="grid h-9 w-9 place-items-center border border-desert/15 text-desert transition hover:border-royal hover:bg-royal hover:text-white"
+          >
+            <ArrowLeft size={15} />
+          </button>
+          <button
+            type="button"
+            onClick={() => move(1)}
+            aria-label={`Next ${item.title} package`}
+            className="grid h-9 w-9 place-items-center border border-desert/15 text-desert transition hover:border-royal hover:bg-royal hover:text-white"
+          >
+            <ArrowRight size={15} />
+          </button>
+        </div>
+      </div>
+      <div
+        ref={trackRef}
+        role="region"
+        aria-label={`${item.title} package options`}
+        tabIndex={0}
+        className="hide-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain scroll-smooth pb-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal lg:ml-5 lg:mr-5"
+      >
+        {tiers.map((tier) => {
+          const tierImage = item.gallery?.length
+            ? item.gallery[packageTierOrder[tier.name] % item.gallery.length]
+            : { src: item.image, alt: item.alt };
+
+          return (
+            <div
+              key={tier.name}
+              data-tier-card
+              className="flex w-[86%] shrink-0 snap-start flex-col border border-desert/10 bg-cream/50 p-4 sm:w-[calc((100%-0.75rem)/2)] lg:w-[calc((100%-1.5rem)/3)]"
+            >
+              <p className="mb-2 text-[9px] font-bold uppercase tracking-[.14em] text-royal">{tier.name}</p>
+              <div className="relative mb-3 h-24 overflow-hidden bg-cream">
+                <Image
+                  src={tierImage.src}
+                  alt={tierImage.alt}
+                  fill
+                  sizes="(max-width: 640px) 86vw, (max-width: 1024px) 40vw, 30vw"
+                  className="object-cover"
+                />
+              </div>
+              <p className="font-display text-lg text-desert">{tier.price}</p>
+              <p className="mt-2 text-[11px] leading-5 text-desert/65">{tier.details}</p>
+              <details className="mt-4 border-t border-desert/10 pt-3">
+                <summary className="cursor-pointer text-[9px] font-bold uppercase tracking-[.12em] text-red-800 marker:text-gold">
+                  Package key points
+                </summary>
+                <ul className="mt-3 list-disc space-y-1.5 pl-4 text-[11px] leading-5 text-desert/65 marker:text-gold">
+                  {tier.keyPoints.map((point) => <li key={point}>{point}</li>)}
+                </ul>
+              </details>
+            </div>
+          );
+        })}
+      </div>
+    </div>
   );
 }
 

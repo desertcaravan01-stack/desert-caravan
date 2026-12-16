@@ -28,7 +28,8 @@ button { cursor: pointer; }
 .swiper-pagination-bullet { background: white !important; opacity: .55 !important; }
 .swiper-pagination-bullet-active { background: var(--gold) !important; opacity: 1 !important; }
 .hero-swiper .swiper-pagination { text-align: left; padding-left: max(calc((100vw - 1200px) / 2), 1.5rem); padding-bottom: 2.5rem; }
-.hero-swiper .swiper-button-prev, .hero-swiper .swiper-button-next { color: white; }
+.hero-swiper .swiper-button-prev, .hero-swiper .swiper-button-next { width: 44px; height: 44px; border: 1px solid rgb(255 255 255 / 45%); border-radius: 9999px; background: rgb(44 33 28 / 30%); color: white; backdrop-filter: blur(8px); transition: border-color .2s, background-color .2s; }
+.hero-swiper .swiper-button-prev:hover, .hero-swiper .swiper-button-next:hover { border-color: var(--gold); background: var(--royal); }
 .hero-swiper .swiper-button-prev:after, .hero-swiper .swiper-button-next:after { font-size: 1.15rem; }
 .hide-scrollbar { scrollbar-width: none; }
 .hide-scrollbar::-webkit-scrollbar { display: none; }
