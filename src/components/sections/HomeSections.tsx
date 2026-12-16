@@ -168,7 +168,7 @@ function PackageTierCarousel({ item }: { item: RajasthanPackage }) {
   };
 
   return (
-    <div className="min-w-0 border-t border-desert/10 pt-4 lg:border-l lg:border-t-0 lg:pt-5">
+    <div className="min-w-0 border-t border-desert/10 pt-4 lg:flex lg:h-full lg:flex-col lg:border-l lg:border-t-0 lg:pt-5">
       <div className="mb-3 flex items-center justify-between gap-3 border-b border-desert/10 pb-3 lg:ml-5 lg:mr-5">
         <p className="text-[9px] font-bold uppercase tracking-[.14em] text-desert/55">Choose your package</p>
         <div className="flex shrink-0 gap-2" role="group" aria-label={`${item.title} package controls`}>
@@ -195,7 +195,7 @@ function PackageTierCarousel({ item }: { item: RajasthanPackage }) {
         role="region"
         aria-label={`${item.title} package options`}
         tabIndex={0}
-        className="hide-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain scroll-smooth pb-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal lg:ml-5 lg:mr-5"
+        className="hide-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain scroll-smooth pb-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal lg:ml-5 lg:mr-5 lg:flex-1"
       >
         {tiers.map((tier) => {
           const tierImage = item.gallery?.length
@@ -206,10 +206,10 @@ function PackageTierCarousel({ item }: { item: RajasthanPackage }) {
             <div
               key={tier.name}
               data-tier-card
-              className="flex w-[86%] shrink-0 snap-start flex-col border border-desert/10 bg-cream/50 p-4 sm:w-[calc((100%-0.75rem)/2)] lg:w-[calc((100%-1.5rem)/3)]"
+              className="flex min-h-[360px] w-[86%] shrink-0 snap-start flex-col border border-desert/10 bg-cream/50 p-4 sm:w-[calc((100%-0.75rem)/2)] lg:h-full lg:min-h-0 lg:w-[calc((100%-1.5rem)/3)]"
             >
               <p className="mb-2 text-[9px] font-bold uppercase tracking-[.14em] text-royal">{tier.name}</p>
-              <div className="relative mb-3 h-24 overflow-hidden bg-cream">
+              <div className="relative mb-3 h-52 overflow-hidden bg-cream">
                 <Image
                   src={tierImage.src}
                   alt={tierImage.alt}
