@@ -3,60 +3,73 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, EffectFade, Navigation, Pagination } from "swiper/modules";
-import { ArrowDown, ArrowRight, Compass } from "lucide-react";
+import { ArrowRight, Heart } from "lucide-react";
 import { localPhoto } from "@/lib/local-images";
-import "swiper/css";
-import "swiper/css/effect-fade";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
 
-const slides = [
-  { place: "Jaisalmer · The Golden City", title: "A land of many worlds.\nTake the road between them.", image: "photo-1599661046827-dacff0c0f09a", alt: "Patwon Ki Haveli's carved sandstone facade", note: "Plan around the places you want to know" },
-  { place: "Thar Desert · Jaisalmer", title: "Let the horizon\nset your own pace.", image: "photo-1509316785289-025f5b846b35", alt: "Camel caravan crossing golden desert dunes", note: "Leave time for the long road west" },
-  { place: "Jaisalmer · Water heritage", title: "Find a quieter rhythm\nbeside desert waters.", image: "photo-1567157577867-05ccb1388e66", alt: "Historic sandstone water reservoir in Jaisalmer", note: "Make room for the city's historic waterworks" },
-  { place: "Jaisalmer · The Golden Fort", title: "Look beyond the fort.\nThe desert goes on.", image: "photo-1477587458883-47145ed94245", alt: "Jaisalmer's golden sandstone rooftops seen from above", note: "Discover the places between the landmarks" },
-  { place: "Rajasthan · Folk traditions", title: "Come for the colour.\nStay curious.", image: "photo-1577083552431-6e5fd01aa342", alt: "Rajasthani folk musician performing", note: "Meet local traditions with care and respect" },
+const floatingPhotos = [
+  { image: "photo-1599661046827-dacff0c0f09a", alt: "Rajasthan haveli", className: "left-[3%] top-[7%] h-36 w-32 rotate-[-2deg]" },
+  { image: "photo-1577083552431-6e5fd01aa342", alt: "Rajasthani folk tradition", className: "left-[9%] top-[35%] h-28 w-24 rotate-[-4deg]" },
+  { image: "photo-1509316785289-025f5b846b35", alt: "Thar Desert dunes", className: "left-[17%] top-[12%] h-24 w-28 rotate-[3deg]" },
+  { image: "photo-1567157577867-05ccb1388e66", alt: "Historic Rajasthan waterwork", className: "left-[16%] top-[54%] h-32 w-40 rotate-[-1deg]" },
+  { image: "photo-1477587458883-47145ed94245", alt: "Golden Rajasthan rooftops", className: "left-[2%] top-[67%] h-24 w-28 rotate-[3deg]" },
+  { image: "photo-1602643163983-ed0babc39797", alt: "Royal Rajasthan architecture", className: "right-[3%] top-[7%] h-36 w-32 rotate-[2deg]" },
+  { image: "photo-1529156069898-49953e39b3ac", alt: "Rajasthan celebration", className: "right-[9%] top-[35%] h-28 w-24 rotate-[4deg]" },
+  { image: "photo-1561731216-c3a4d99437d5", alt: "Rajasthani landscape", className: "right-[17%] top-[12%] h-24 w-28 rotate-[-3deg]" },
+  { image: "photo-1448375240586-882707db888b", alt: "Lake and palace in Rajasthan", className: "right-[16%] top-[54%] h-32 w-40 rotate-[1deg]" },
 ];
 
 export default function Hero() {
   return (
-    <section id="top" className="relative h-[min(850px,100svh)] min-h-[680px] overflow-hidden bg-[#2c211c] text-white">
-      <Swiper modules={[Autoplay, EffectFade, Navigation, Pagination]} effect="fade" loop autoplay={{ delay: 6500, disableOnInteraction: false }} navigation pagination={{ clickable: true }} className="hero-swiper h-full">
-        {slides.map((slide, index) => {
-          const Heading = index === 0 ? motion.h1 : motion.h2;
-          return (
-            <SwiperSlide key={slide.place} className="relative isolate overflow-hidden">
-              <div className="absolute inset-0 md:left-[34%]">
-                <Image src={localPhoto(slide.image)} alt={slide.alt} fill priority={index === 0} sizes="(max-width: 768px) 100vw, 66vw" className="object-cover object-center md:object-[55%_center]" />
-                <div className="absolute inset-0 bg-gradient-to-r from-[#211710]/65 via-[#211710]/15 to-[#211710]/25 md:from-[#211710]/15 md:via-transparent md:to-[#211710]/20" />
-              </div>
-              <div aria-hidden="true" className="absolute inset-y-0 left-0 hidden w-[61%] bg-[linear-gradient(125deg,#2c211c_0%,#4a2d25_100%)] md:block [clip-path:polygon(0_0,100%_0,82%_100%,0_100%)]" />
-              <div className="pointer-events-none absolute inset-0 hidden opacity-[.08] md:block" style={{ backgroundImage: "radial-gradient(#fdf6ec 0.7px, transparent 0.7px)", backgroundSize: "16px 16px", maskImage: "linear-gradient(90deg, black, transparent 60%)" }} />
-              <div className="relative mx-auto flex h-full max-w-[1200px] items-center px-6 pb-20 pt-32 sm:px-8 md:pb-24">
-                <motion.div key={slide.title} initial="hidden" animate="visible" className="max-w-[620px] md:w-[57%]">
-                  <motion.p variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0, transition: { delay: .15, duration: .65 } } }} className="mb-6 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[.24em] text-gold"><span className="h-px w-10 bg-gold" />{slide.place}</motion.p>
-                  <Heading variants={{ hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0, transition: { delay: .3, duration: .8, ease: [.2, .7, .2, 1] } } }} className="whitespace-pre-line font-display text-[clamp(3.15rem,5.8vw,5.8rem)] font-medium leading-[.9] tracking-[-.035em]">{slide.title}</Heading>
-                  <motion.p variants={{ hidden: { opacity: 0, y: 15 }, visible: { opacity: 1, y: 0, transition: { delay: .55, duration: .6 } } }} className="mt-7 max-w-md text-sm leading-7 text-white/75 sm:text-base">{slide.note}</motion.p>
-                  <motion.div variants={{ hidden: { opacity: 0, y: 15 }, visible: { opacity: 1, y: 0, transition: { delay: .7, duration: .6 } } }} className="mt-8 flex flex-wrap items-center gap-3">
-                    <Link href="/rajasthan" className="group inline-flex min-h-14 items-center gap-3 bg-gold px-6 text-[10px] font-bold uppercase tracking-[.15em] text-desert transition hover:bg-white sm:px-7">Explore Rajasthan <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" /></Link>
-                    <Link href="/#contact" className="inline-flex min-h-14 items-center gap-2 border border-white/35 px-5 text-[10px] font-semibold uppercase tracking-[.13em] text-white transition hover:border-gold hover:text-gold">Plan your journey</Link>
-                  </motion.div>
-                  <motion.div variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { delay: .9, duration: .6 } } }} className="mt-10 flex items-center gap-3 border-t border-white/15 pt-5 text-[9px] font-semibold uppercase tracking-[.16em] text-white/55">
-                    <Compass size={15} className="text-gold" />
-                    <span>Private journeys, locally crafted since 2004</span>
-                  </motion.div>
-                </motion.div>
-              </div>
-              <div className="pointer-events-none absolute bottom-9 right-8 hidden items-center gap-3 text-right text-white/75 md:flex">
-                <div><p className="text-[8px] font-semibold uppercase tracking-[.2em] text-gold">The journey is yours</p><p className="mt-1 font-display text-lg italic">{slide.place.split(" · ")[0]}</p></div>
-                <span className="grid h-10 w-10 place-items-center rounded-full border border-white/35"><ArrowDown size={15} /></span>
-              </div>
-            </SwiperSlide>
-          );
-        })}
-      </Swiper>
+    <section id="top" className="relative isolate min-h-[680px] overflow-hidden bg-[#fffdf8] text-desert lg:h-[min(780px,92svh)]">
+      {floatingPhotos.map((photo, index) => (
+        <motion.div
+          key={photo.alt}
+          initial={{ opacity: 0, scale: 0.85, y: 18 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ delay: 0.12 + index * 0.08, duration: 0.65 }}
+          className={`absolute hidden overflow-hidden rounded-xl border border-white/70 bg-cream shadow-[0_12px_35px_rgba(62,42,30,.14)] lg:block ${photo.className}`}
+        >
+          <Image src={localPhoto(photo.image)} alt={photo.alt} fill sizes="180px" className="object-cover" />
+        </motion.div>
+      ))}
+
+      <div className="relative z-10 mx-auto flex h-full min-h-[680px] max-w-[760px] items-center justify-center px-6 text-center lg:min-h-[780px]">
+        <motion.div initial="hidden" animate="visible" className="w-full">
+          <motion.div variants={{ hidden: { opacity: 0, y: 14 }, visible: { opacity: 1, y: 0, transition: { delay: 0.15, duration: 0.55 } } }} className="mx-auto flex w-fit items-center rounded-full border border-desert/10 bg-white px-3 py-2 shadow-[0_8px_30px_rgba(62,42,30,.08)]">
+            <div className="mr-2 flex -space-x-2">
+              {[ "photo-1511632765486-a01980e01a18", "photo-1529156069898-49953e39b3ac", "photo-1602643163983-ed0babc39797" ].map((image) => (
+                <span key={image} className="relative h-8 w-8 overflow-hidden rounded-full border-2 border-white bg-cream">
+                  <Image src={localPhoto(image)} alt="" fill sizes="32px" className="object-cover" />
+                </span>
+              ))}
+            </div>
+            <span className="text-xs font-semibold text-desert/75 sm:text-sm">3M+ Happy Travellers</span>
+            <Heart size={15} fill="#ef4444" className="ml-2 text-red-500" />
+          </motion.div>
+
+          <motion.h1 variants={{ hidden: { opacity: 0, y: 28 }, visible: { opacity: 1, y: 0, transition: { delay: 0.28, duration: 0.75 } } }} className="mt-8 font-display text-[clamp(3rem,6vw,5.8rem)] font-medium leading-[.98] tracking-[-.04em] text-[#1f2428]">
+            Experience Rajasthan,
+            <span className="mt-1 block font-sans text-[.78em] font-medium italic text-[#f3972d]">Beautifully!</span>
+          </motion.h1>
+
+          <motion.p variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0, transition: { delay: 0.48, duration: 0.65 } } }} className="mt-6 text-base text-desert/65 sm:text-xl">
+            Tell us what you want to experience.
+          </motion.p>
+
+          <motion.div variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0, transition: { delay: 0.62, duration: 0.65 } } }} className="mt-8 flex flex-wrap justify-center gap-3">
+            <Link href="/rajasthan" className="group inline-flex min-h-14 items-center gap-3 rounded-full bg-[#f3972d] px-7 text-[10px] font-bold uppercase tracking-[.14em] text-white transition hover:bg-desert">
+              Explore Rajasthan <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
+            </Link>
+            <Link href="/#package-collection" className="inline-flex min-h-14 items-center rounded-full border border-desert/15 bg-white px-7 text-[10px] font-bold uppercase tracking-[.14em] text-desert transition hover:border-royal hover:text-royal">
+              View packages
+            </Link>
+          </motion.div>
+
+          <motion.p variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { delay: 0.78, duration: 0.65 } } }} className="mt-10 text-[9px] font-bold uppercase tracking-[.22em] text-desert/35">
+            Private journeys · Desert stays · Heritage experiences
+          </motion.p>
+        </motion.div>
+      </div>
     </section>
   );
 }
